@@ -81,12 +81,12 @@
       --bg:           #010101;
       --bg-surface:   #0c0c0c;
       --bg-card:      #111111;
-      --gold:         #c9a86a;
-      --gold-dim:     #8a6f41;
-      --gold-pale:    #ede0c4;
-      --gold-alpha:   rgba(201,168,106,0.12);
-      --border:       rgba(201,168,106,0.18);
-      --border-card:  rgba(255,255,255,0.08);
+      --gold:         #e8c87a;
+      --gold-dim:     #b89040;
+      --gold-pale:    #f5e6c0;
+      --gold-alpha:   rgba(232,200,122,0.16);
+      --border:       rgba(232,200,122,0.28);
+      --border-card:  rgba(255,255,255,0.10);
       --text:         #d4cfc8;
       --text-muted:   #888279;
       --text-bright:  #f8f4ee;
@@ -94,6 +94,7 @@
       --sans:         'Inter', system-ui, sans-serif;
       --radius:       2px;
       --transition:   0.38s cubic-bezier(0.76, 0, 0.24, 1);
+      --gold-gradient: linear-gradient(135deg, #f0d080 0%, #e8c87a 40%, #c9943a 100%);
     }
 
     /* ═══════════════════════════════════════════════════════════
@@ -174,6 +175,69 @@
       background: var(--border);
       margin: 0;
     }
+
+    /* ═══════════════════════════════════════════════════════════
+       HERO DESCRIPTOR
+    ═══════════════════════════════════════════════════════════ */
+    .hero-descriptor {
+      text-align: left;
+      margin-bottom: 40px;
+      animation: heroFadeIn 1s 0.9s both;
+    }
+    .hero-descriptor-main {
+      font-family: var(--serif);
+      font-size: clamp(26px, 3.5vw, 52px);
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: var(--gold-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.1;
+      display: block;
+    }
+    [data-theme="light"] .hero-descriptor-main {
+      background: none;
+      -webkit-text-fill-color: var(--gold);
+      color: var(--gold);
+    }
+    .hero-descriptor-sub {
+      font-family: var(--sans);
+      font-size: clamp(11px, 1.3vw, 14px);
+      font-weight: 300;
+      letter-spacing: 0.25em;
+      color: var(--text-muted);
+      margin-top: 10px;
+      display: block;
+    }
+
+    /* dark theme — gold accents enhancement */
+    :root .section-title em {
+      background: var(--gold-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-weight: 400;
+    }
+    [data-theme="light"] .section-title em {
+      background: none;
+      -webkit-text-fill-color: var(--gold);
+      color: var(--gold);
+    }
+    :root .section-kicker {
+      letter-spacing: 0.42em;
+      font-weight: 600;
+    }
+
+    /* gold section dividers */
+    .gold-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, var(--gold-dim) 30%, var(--gold) 50%, var(--gold-dim) 70%, transparent 100%);
+      opacity: 0.6;
+      margin: 0;
+    }
+    [data-theme="light"] .gold-divider { display: none; }
 
     /* ═══════════════════════════════════════════════════════════
        NAV
@@ -604,7 +668,7 @@
     /* Highlight: AI card */
     .service-card.featured {
       background: var(--bg-surface);
-      border-left: 2px solid var(--gold-dim);
+      border-left: 2px solid var(--gold);
     }
     .service-card.featured .service-name { color: var(--gold-pale); }
     [data-theme="light"] .service-card.featured .service-name { color: var(--gold); }
@@ -612,12 +676,104 @@
       display: inline-block;
       margin-top: 16px;
       padding: 4px 12px;
-      border: 1px solid var(--gold-dim);
+      border: 1px solid var(--gold);
       font-size: 9px;
       letter-spacing: 0.3em;
       text-transform: uppercase;
       color: var(--gold);
       position: relative;
+    }
+
+    /* dark theme — richer gold on cards */
+    :root .service-num {
+      color: var(--gold);
+      font-size: 13px;
+      font-weight: 400;
+    }
+    :root .service-name {
+      font-weight: 600;
+    }
+    :root .services-grid {
+      border-color: var(--border);
+      box-shadow: 0 0 60px rgba(232,200,122,0.06);
+    }
+    :root .service-card {
+      border-bottom: 1px solid var(--border);
+    }
+    :root .process-num {
+      color: rgba(232,200,122,0.22);
+    }
+    :root .process-step:hover .process-num {
+      color: var(--gold);
+    }
+    :root .check-yes {
+      font-size: 18px;
+      text-shadow: 0 0 8px rgba(232,200,122,0.5);
+    }
+    :root thead th:nth-child(3) {
+      background: rgba(232,200,122,0.14);
+      border-bottom: 2px solid var(--gold);
+    }
+    :root .pricing-card.hit {
+      border: 1px solid var(--gold);
+      box-shadow: 0 0 40px rgba(232,200,122,0.10);
+    }
+    :root .pricing-hit-badge {
+      background: var(--gold-gradient);
+      color: #0a0700;
+    }
+    :root .btn-primary {
+      border-width: 1.5px;
+      border-color: var(--gold);
+    }
+    :root .btn-primary::before {
+      background: var(--gold-gradient);
+    }
+    :root .footer {
+      border-top: 1px solid var(--gold-dim);
+    }
+    :root .footer-logo {
+      background: var(--gold-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    :root .nav-logo {
+      background: var(--gold-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    [data-theme="light"] .nav-logo,
+    [data-theme="light"] .footer-logo {
+      background: none;
+      -webkit-text-fill-color: var(--gold);
+      color: var(--gold);
+    }
+    :root .marquee-wrap {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    :root .hero-stat-num {
+      background: var(--gold-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-size: 32px;
+      font-weight: 400;
+    }
+    :root .ai-stat-num {
+      background: var(--gold-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-weight: 400;
+    }
+    [data-theme="light"] .hero-stat-num,
+    [data-theme="light"] .ai-stat-num {
+      background: none;
+      -webkit-text-fill-color: var(--gold);
+      color: var(--gold);
     }
 
     /* ═══════════════════════════════════════════════════════════
@@ -1219,7 +1375,10 @@
   <div class="hero-corner" id="heroCorner"></div>
 
   <div class="hero-content">
-    <span class="hero-kicker" id="heroKicker">Веб-агентство · Санкт-Петербург</span>
+    <div class="hero-descriptor" id="heroDescriptor">
+      <span class="hero-descriptor-main">веб-агентство</span>
+      <span class="hero-descriptor-sub">умные сайты · автоматизация · боты</span>
+    </div>
     <h1 class="hero-title" id="heroTitle">
       Делаем сайты,<br>
       которые <em>находят</em><br>
@@ -1283,6 +1442,8 @@
   </div>
 </div>
 
+<div class="gold-divider"></div>
+
 <!-- ══════════════════════════════════════════════════════════
      SERVICES
 ══════════════════════════════════════════════════════════ -->
@@ -1298,49 +1459,51 @@
       <div class="service-card spotlight-card reveal">
         <div class="service-num">01</div>
         <span class="service-icon">⬛</span>
-        <div class="service-name">Современный сайт-редизайн</div>
-        <div class="service-desc">Адаптив под любой экран, HTTPS, Core Web Vitals в зелёной зоне, тёмная/светлая тема. Сайт, который не стыдно показать. Скорость загрузки — фактор ранжирования: мы не жертвуем ею ради красоты.</div>
+        <div class="service-name">Редизайн сайта</div>
+        <div class="service-desc">Адаптив под любой экран, HTTPS, Core Web Vitals в зелёной зоне, тёмная/светлая тема. Сайт, который не стыдно показать и который работает. Скорость — фактор ранжирования: красота и результат вместе.</div>
+      </div>
+
+      <div class="service-card spotlight-card reveal">
+        <div class="service-num">02</div>
+        <span class="service-icon">⚡</span>
+        <div class="service-name">Умные сайты</div>
+        <div class="service-desc">Интерактивные сайты с автоматизацией процессов: онлайн-запись с уведомлениями, калькуляторы стоимости, светофор загруженности, личные кабинеты. Клиент приходит — и сам оставляет заявку, без звонков и объяснений.</div>
       </div>
 
       <div class="service-card featured spotlight-card reveal">
-        <div class="service-num">02</div>
+        <div class="service-num">03</div>
         <span class="service-icon">🤖</span>
         <div class="service-name">AI/GEO-оптимизация</div>
-        <div class="service-desc">Люди спрашивают у ChatGPT, Алисы, Perplexity — а не только у Яндекса. Мы делаем так, чтобы нейросети цитировали ваш бизнес: llms.txt, Schema.org, robots.txt с разрешениями для AI-краулеров, структурированный контент. Это и есть GEO — Generative Engine Optimization.</div>
+        <div class="service-desc">Люди спрашивают у ChatGPT, Алисы, Perplexity — а не только у Яндекса. Мы делаем так, чтобы нейросети цитировали ваш бизнес: llms.txt, Schema.org, robots.txt для AI-краулеров. GEO — SEO эпохи ИИ.</div>
         <span class="service-badge">Наш козырь</span>
       </div>
 
       <div class="service-card spotlight-card reveal">
-        <div class="service-num">03</div>
-        <span class="service-icon">📅</span>
-        <div class="service-name">Ведение и контент</div>
-        <div class="service-desc">Регулярные обновления, SEO-тексты, новости, акции. Сайт живёт, а не пылится. Контент-план + публикации по расписанию, без вашего участия.</div>
-      </div>
-
-      <div class="service-card spotlight-card reveal">
         <div class="service-num">04</div>
-        <span class="service-icon">⚙️</span>
-        <div class="service-name">Умные разделы</div>
-        <div class="service-desc">Онлайн-запись с уведомлениями, светофор загруженности (клиент видит свободные окна), калькуляторы стоимости, форма обратного звонка. Функции, которые конвертируют визит в заявку.</div>
+        <span class="service-icon">🔗</span>
+        <div class="service-name">Автоматизация сайтов</div>
+        <div class="service-desc">Формы с мгновенными уведомлениями в Telegram, приём оплаты онлайн, интеграция с CRM, авто-ответы клиентам, сбор заявок без ручной работы. Сайт продаёт, пока вы занимаетесь бизнесом.</div>
       </div>
 
       <div class="service-card spotlight-card reveal">
         <div class="service-num">05</div>
         <span class="service-icon">💬</span>
-        <div class="service-name">Telegram и MAX-боты</div>
-        <div class="service-desc">Боты-ресепшн, каналы с автопостингом, уведомления о заявках прямо в мессенджер. Клиент пишет в Telegram — вы получаете структурированную заявку. Без лишних инструментов.</div>
+        <div class="service-name">Боты и чат-боты</div>
+        <div class="service-desc">Разработка ботов для Telegram и MAX, чат-ботов на сайте — включая AI-ботов. Отвечают клиентам, принимают заказы, консультируют 24/7 без вашего участия. Клиент пишет — бот решает.</div>
       </div>
 
       <div class="service-card spotlight-card reveal">
         <div class="service-num">06</div>
         <span class="service-icon">📣</span>
-        <div class="service-name">Соцсети и каналы</div>
-        <div class="service-desc">Стратегия присутствия во ВКонтакте, Telegram, MAX. Визуальный стиль, контент-план, сторис-шаблоны, авторассылки. Соцсети, которые работают на бизнес, а не ради галочки.</div>
+        <div class="service-name">Ведение · Соцсети · Каналы</div>
+        <div class="service-desc">Регулярный контент, SEO-тексты, акции. Стратегия во ВКонтакте, Telegram, MAX: визуальный стиль, сторис-шаблоны, авторассылки. Присутствие в сети — без вашей ежедневной работы.</div>
       </div>
 
     </div>
   </div>
 </section>
+
+<div class="gold-divider"></div>
 
 <!-- ══════════════════════════════════════════════════════════
      AI / GEO BLOCK
@@ -1410,6 +1573,8 @@
   </div>
 </div>
 
+<div class="gold-divider"></div>
+
 <!-- ══════════════════════════════════════════════════════════
      PROCESS
 ══════════════════════════════════════════════════════════ -->
@@ -1450,6 +1615,8 @@
     </div>
   </div>
 </section>
+
+<div class="gold-divider"></div>
 
 <!-- ══════════════════════════════════════════════════════════
      CASES
@@ -1516,6 +1683,8 @@
     </div>
   </div>
 </section>
+
+<div class="gold-divider"></div>
 
 <!-- ══════════════════════════════════════════════════════════
      COMPARISON TABLE
