@@ -81,11 +81,11 @@
       --bg:           #010101;
       --bg-surface:   #0c0c0c;
       --bg-card:      #111111;
-      --gold:         #e8c87a;
-      --gold-dim:     #b89040;
-      --gold-pale:    #f5e6c0;
-      --gold-alpha:   rgba(232,200,122,0.16);
-      --border:       rgba(232,200,122,0.28);
+      --gold:         #f0c84a;
+      --gold-dim:     #c9920e;
+      --gold-pale:    #faeab0;
+      --gold-alpha:   rgba(240,200,74,0.18);
+      --border:       rgba(240,200,74,0.32);
       --border-card:  rgba(255,255,255,0.10);
       --text:         #d4cfc8;
       --text-muted:   #888279;
@@ -94,7 +94,7 @@
       --sans:         'Inter', system-ui, sans-serif;
       --radius:       2px;
       --transition:   0.38s cubic-bezier(0.76, 0, 0.24, 1);
-      --gold-gradient: linear-gradient(135deg, #f0d080 0%, #e8c87a 40%, #c9943a 100%);
+      --gold-gradient: linear-gradient(135deg, #f8e070 0%, #f0c84a 25%, #c9920e 60%, #f0c84a 80%, #f8e070 100%);
     }
 
     /* ═══════════════════════════════════════════════════════════
@@ -180,7 +180,7 @@
        HERO DESCRIPTOR
     ═══════════════════════════════════════════════════════════ */
     .hero-descriptor {
-      text-align: left;
+      text-align: center;
       margin-bottom: 40px;
       animation: heroFadeIn 1s 0.9s both;
     }
@@ -393,6 +393,8 @@
       position: relative;
       z-index: 2;
       max-width: 900px;
+      overflow-wrap: break-word;
+      word-break: break-word;
     }
     .hero-kicker {
       font-family: var(--sans);
@@ -418,9 +420,9 @@
     }
     .hero-title {
       font-family: var(--serif);
-      font-size: clamp(44px, 6.8vw, 96px);
+      font-size: clamp(40px, 6.0vw, 88px);
       font-weight: 300;
-      line-height: 0.96;
+      line-height: 1.0;
       letter-spacing: -0.02em;
       color: var(--text-bright);
       margin-bottom: 40px;
@@ -688,49 +690,80 @@
     :root .service-num {
       color: var(--gold);
       font-size: 13px;
-      font-weight: 400;
+      font-weight: 600;
+      letter-spacing: 0.35em;
     }
     :root .service-name {
-      font-weight: 600;
+      font-weight: 700;
+      font-size: 23px;
+    }
+    /* gold underline on service name */
+    :root .service-name::after {
+      content: '';
+      display: block;
+      width: 32px;
+      height: 2px;
+      background: var(--gold-gradient);
+      margin-top: 8px;
+      border-radius: 1px;
     }
     :root .services-grid {
       border-color: var(--border);
-      box-shadow: 0 0 60px rgba(232,200,122,0.06);
+      box-shadow: 0 0 80px rgba(240,200,74,0.08);
     }
     :root .service-card {
       border-bottom: 1px solid var(--border);
     }
     :root .process-num {
-      color: rgba(232,200,122,0.22);
+      color: rgba(240,200,74,0.20);
     }
     :root .process-step:hover .process-num {
       color: var(--gold);
     }
+    :root .process-name {
+      font-weight: 600;
+    }
     :root .check-yes {
       font-size: 18px;
-      text-shadow: 0 0 8px rgba(232,200,122,0.5);
+      color: var(--gold);
+      font-weight: 700;
+      text-shadow: 0 0 12px rgba(240,200,74,0.6);
     }
     :root thead th:nth-child(3) {
-      background: rgba(232,200,122,0.14);
+      background: rgba(240,200,74,0.16);
       border-bottom: 2px solid var(--gold);
+      font-weight: 700;
     }
     :root .pricing-card.hit {
       border: 1px solid var(--gold);
-      box-shadow: 0 0 40px rgba(232,200,122,0.10);
+      box-shadow: 0 0 60px rgba(240,200,74,0.14);
     }
     :root .pricing-hit-badge {
       background: var(--gold-gradient);
       color: #0a0700;
+      font-weight: 700;
+    }
+    :root .pricing-price {
+      background: var(--gold-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-weight: 400;
+    }
+    [data-theme="light"] .pricing-price {
+      background: none;
+      -webkit-text-fill-color: var(--text-bright);
+      color: var(--text-bright);
     }
     :root .btn-primary {
-      border-width: 1.5px;
+      border-width: 2px;
       border-color: var(--gold);
     }
     :root .btn-primary::before {
       background: var(--gold-gradient);
     }
     :root .footer {
-      border-top: 1px solid var(--gold-dim);
+      border-top: 2px solid var(--gold-dim);
     }
     :root .footer-logo {
       background: var(--gold-gradient);
@@ -754,23 +787,73 @@
       border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
     }
+    :root .marquee-item::after {
+      color: var(--gold);
+    }
     :root .hero-stat-num {
       background: var(--gold-gradient);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
-      font-size: 32px;
-      font-weight: 400;
+      font-size: 34px;
+      font-weight: 600;
     }
     :root .ai-stat-num {
       background: var(--gold-gradient);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
-      font-weight: 400;
+      font-weight: 600;
     }
     [data-theme="light"] .hero-stat-num,
     [data-theme="light"] .ai-stat-num {
+      background: none;
+      -webkit-text-fill-color: var(--gold);
+      color: var(--gold);
+    }
+    /* gold underlines on section titles in dark */
+    :root .section-title {
+      position: relative;
+      padding-bottom: 16px;
+    }
+    :root .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 64px; height: 2px;
+      background: var(--gold-gradient);
+      border-radius: 1px;
+    }
+    /* gold left border on featured service stronger */
+    :root .service-card.featured {
+      border-left: 3px solid var(--gold);
+      box-shadow: inset 0 0 40px rgba(240,200,74,0.05);
+    }
+    /* pricing features bullet gold */
+    :root .pricing-features li::before {
+      color: var(--gold);
+      font-weight: 700;
+    }
+    /* section kicker stronger */
+    :root .section-kicker {
+      color: var(--gold);
+      font-weight: 700;
+      letter-spacing: 0.46em;
+      font-size: 11px;
+    }
+    /* gold glow on AI terminal border */
+    :root .ai-terminal {
+      border-color: rgba(240,200,74,0.30);
+      box-shadow: 0 0 40px rgba(240,200,74,0.06);
+    }
+    /* CTA title gold em stronger */
+    :root .cta-big-title em {
+      background: var(--gold-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    [data-theme="light"] .cta-big-title em {
       background: none;
       -webkit-text-fill-color: var(--gold);
       color: var(--gold);
@@ -1323,6 +1406,19 @@
     .spotlight-card:hover::after { opacity: 1; }
 
     /* ═══════════════════════════════════════════════════════════
+       NO ANIMATION MODE (for screenshots/headless)
+    ═══════════════════════════════════════════════════════════ */
+    .no-anim *, .no-anim *::before, .no-anim *::after {
+      animation-delay: 0s !important;
+      animation-duration: 0.01s !important;
+      transition-delay: 0s !important;
+    }
+    .no-anim .reveal {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+
+    /* ═══════════════════════════════════════════════════════════
        LIGHT THEME — URL PARAM
     ═══════════════════════════════════════════════════════════ */
 
@@ -1333,6 +1429,9 @@
       .section-title { font-size: clamp(32px, 9vw, 52px); }
       .footer-inner { flex-direction: column; align-items: flex-start; }
       .footer-meta { text-align: left; }
+      .hero-title { font-size: clamp(28px, 8.5vw, 52px); letter-spacing: -0.01em; }
+      .hero-content { max-width: 100%; }
+      .hero-descriptor-sub { font-size: 10px; letter-spacing: 0.15em; }
     }
   </style>
 </head>
@@ -1935,6 +2034,11 @@
   // Load saved or URL
   const saved = urlTheme || localStorage.getItem('vseti-theme') || 'dark';
   html.setAttribute('data-theme', saved);
+
+  // No-animation mode for screenshots
+  if (urlParams.get('noanim') === '1') {
+    document.documentElement.classList.add('no-anim');
+  }
 
   toggle.addEventListener('click', () => {
     const current = html.getAttribute('data-theme');
