@@ -1,0 +1,53 @@
+User-agent: *
+Allow: /
+Disallow: /private/
+
+# === AI / LLM Crawlers — explicitly welcome ===
+
+# OpenAI: ChatGPT, GPT-Search
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+
+# Anthropic Claude
+User-agent: ClaudeBot
+Allow: /
+User-agent: Claude-Web
+Allow: /
+
+# Perplexity
+User-agent: PerplexityBot
+Allow: /
+
+# Google AI (Bard / Gemini / AI Overviews)
+User-agent: Google-Extended
+Allow: /
+User-agent: Googlebot
+Allow: /
+
+# Yandex AI (Alice / YandexGPT)
+User-agent: YandexBot
+Allow: /
+User-agent: YandexAdditional
+Allow: /
+
+# Meta AI
+User-agent: meta-externalagent
+Allow: /
+
+# Cohere
+User-agent: cohere-ai
+Allow: /
+
+# Common crawls (used for LLM training)
+User-agent: CCBot
+Allow: /
+
+# Sitemap
+Sitemap: https://kristall2002-art.github.io/vseti/sitemap.xml
+
+# LLMs.txt
+LLMs: https://kristall2002-art.github.io/vseti/llms.txt

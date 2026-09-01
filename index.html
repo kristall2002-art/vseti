@@ -1,0 +1,1899 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- SEO -->
+  <title>ВСЕТИ — сайты, которые видят клиенты и нейросети</title>
+  <meta name="description" content="Веб-агентство ВСЕТИ: редизайн сайтов, AI/GEO-оптимизация под ChatGPT, Алису и Perplexity, Telegram-боты и ведение. Бизнес в сети — и виден в сети.">
+  <meta name="keywords" content="веб-агентство, редизайн сайта, AI оптимизация, GEO, llms.txt, Schema.org, Telegram-бот, сайт под нейросети">
+  <meta name="author" content="ВСЕТИ">
+  <link rel="canonical" href="https://kristall2002-art.github.io/vseti/">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kristall2002-art.github.io/vseti/">
+  <meta property="og:title" content="ВСЕТИ — сайты, которые видят клиенты и нейросети">
+  <meta property="og:description" content="Редизайн + AI/GEO-оптимизация: ваш бизнес будет цитироваться ChatGPT, Алисой и Perplexity. Telegram-боты, умные разделы, ведение.">
+  <meta property="og:image" content="https://kristall2002-art.github.io/vseti/og-image.png">
+  <meta property="og:locale" content="ru_RU">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Schema.org: Organization -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "ВСЕТИ",
+    "url": "https://kristall2002-art.github.io/vseti/",
+    "description": "Веб-агентство: редизайн сайтов, AI/GEO-оптимизация, Telegram-боты, ведение.",
+    "foundingLocation": { "@type": "Place", "name": "Санкт-Петербург, Россия" },
+    "contactPoint": { "@type": "ContactPoint", "contactType": "sales", "url": "https://t.me/vseti_agency" },
+    "sameAs": [ "https://t.me/vseti_agency" ],
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Услуги веб-агентства ВСЕТИ",
+      "itemListElement": [
+        { "@type": "Offer", "name": "Редизайн сайта — Старт", "price": "35000", "priceCurrency": "RUB" },
+        { "@type": "Offer", "name": "Редизайн сайта — Бизнес", "price": "60000", "priceCurrency": "RUB" },
+        { "@type": "Offer", "name": "Редизайн сайта — Всё включено", "price": "120000", "priceCurrency": "RUB" }
+      ]
+    }
+  }
+  </script>
+  <!-- Schema.org: Service -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "AI/GEO-оптимизация сайта",
+    "provider": { "@type": "Organization", "name": "ВСЕТИ" },
+    "description": "Настройка llms.txt, Schema.org, robots.txt для AI-краулеров (GPTBot, ClaudeBot, Perplexity): бизнес цитируется нейросетями.",
+    "areaServed": "RU"
+  }
+  </script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <!-- GSAP + ScrollTrigger + Lenis -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+
+  <style>
+    /* ═══════════════════════════════════════════════════════════
+       RESET & BASE
+    ═══════════════════════════════════════════════════════════ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: auto; }
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button { cursor: pointer; font-family: inherit; border: none; background: none; }
+
+    /* ═══════════════════════════════════════════════════════════
+       CSS VARIABLES — DARK THEME (default)
+    ═══════════════════════════════════════════════════════════ */
+    :root {
+      --bg:           #010101;
+      --bg-surface:   #0c0c0c;
+      --bg-card:      #111111;
+      --gold:         #c9a86a;
+      --gold-dim:     #8a6f41;
+      --gold-pale:    #ede0c4;
+      --gold-alpha:   rgba(201,168,106,0.12);
+      --border:       rgba(201,168,106,0.18);
+      --border-card:  rgba(255,255,255,0.08);
+      --text:         #d4cfc8;
+      --text-muted:   #888279;
+      --text-bright:  #f8f4ee;
+      --serif:        'Cormorant Garamond', Georgia, serif;
+      --sans:         'Inter', system-ui, sans-serif;
+      --radius:       2px;
+      --transition:   0.38s cubic-bezier(0.76, 0, 0.24, 1);
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       LIGHT THEME
+    ═══════════════════════════════════════════════════════════ */
+    [data-theme="light"] {
+      --bg:           #f8f6f2;
+      --bg-surface:   #f0ede7;
+      --bg-card:      #ffffff;
+      --gold:         #8b5e1a;
+      --gold-dim:     #a67c3a;
+      --gold-pale:    #6b4510;
+      --gold-alpha:   rgba(139,94,26,0.07);
+      --border:       rgba(139,94,26,0.18);
+      --border-card:  rgba(0,0,0,0.07);
+      --text:         #2c2620;
+      --text-muted:   #887f76;
+      --text-bright:  #0f0d0a;
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       BODY
+    ═══════════════════════════════════════════════════════════ */
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.65;
+      font-weight: 300;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.5s ease, color 0.5s ease;
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       UTILITY
+    ═══════════════════════════════════════════════════════════ */
+    .section-kicker {
+      font-family: var(--sans);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.38em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 24px;
+    }
+    .section-title {
+      font-family: var(--serif);
+      font-size: clamp(36px, 5vw, 72px);
+      font-weight: 300;
+      line-height: 1.0;
+      letter-spacing: -0.01em;
+      color: var(--text-bright);
+      margin-bottom: 24px;
+    }
+    .section-title em { font-style: italic; color: var(--gold); }
+    .section-lead {
+      font-size: clamp(15px, 1.6vw, 18px);
+      color: var(--text-muted);
+      max-width: 560px;
+      line-height: 1.7;
+    }
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 60px;
+    }
+    @media (max-width: 768px) { .container { padding: 0 24px; } }
+
+    /* reveal animation — initial state for JS, fallback visible */
+    .js-ready .reveal { opacity: 0; transform: translateY(28px); }
+
+    /* gold line divider */
+    .line-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 0;
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       NAV
+    ═══════════════════════════════════════════════════════════ */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      padding: 28px 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom, rgba(1,1,1,0.75) 0%, transparent 100%);
+      pointer-events: none;
+      transition: background 0.5s;
+    }
+    [data-theme="light"] .nav::before {
+      background: linear-gradient(to bottom, rgba(248,246,242,0.9) 0%, transparent 100%);
+    }
+    .nav-logo {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+      position: relative;
+      z-index: 1;
+    }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      position: relative;
+      z-index: 1;
+    }
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      transition: color 0.25s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    /* theme toggle */
+    .theme-toggle {
+      width: 42px; height: 22px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      position: relative;
+      transition: background 0.3s, border-color 0.3s;
+      flex-shrink: 0;
+    }
+    .theme-toggle::after {
+      content: '';
+      position: absolute;
+      top: 3px; left: 3px;
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      background: var(--gold);
+      transition: transform 0.35s cubic-bezier(0.76,0,0.24,1);
+    }
+    [data-theme="light"] .theme-toggle::after { transform: translateX(20px); }
+    .theme-icon {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .theme-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    @media (max-width: 768px) {
+      .nav { padding: 22px 24px; }
+      .nav-links { display: none; }
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       HERO
+    ═══════════════════════════════════════════════════════════ */
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 120px 60px 100px;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      z-index: 0;
+      background: var(--bg);
+    }
+    /* animated gradient orbs */
+    .hero-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      animation: orbFloat 12s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .hero-orb-1 {
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(201,168,106,0.12) 0%, transparent 70%);
+      top: -100px; right: -100px;
+      animation-delay: 0s;
+    }
+    .hero-orb-2 {
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(201,168,106,0.06) 0%, transparent 70%);
+      bottom: 100px; left: 10%;
+      animation-delay: -6s;
+    }
+    @keyframes orbFloat {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-40px) scale(1.05); }
+    }
+    /* grid lines overlay */
+    .hero-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 80px 80px;
+      opacity: 0.4;
+      pointer-events: none;
+    }
+    /* corner accent */
+    .hero-corner {
+      position: absolute;
+      top: 120px; right: 60px;
+      width: 120px; height: 120px;
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+    }
+    .hero-kicker {
+      font-family: var(--sans);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.42em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 36px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      animation: heroFadeIn 1s 0.5s both;
+    }
+    @keyframes heroFadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: none; }
+    }
+    .hero-kicker::before {
+      content: '';
+      width: 40px; height: 1px;
+      background: var(--gold-dim);
+    }
+    .hero-title {
+      font-family: var(--serif);
+      font-size: clamp(44px, 6.8vw, 96px);
+      font-weight: 300;
+      line-height: 0.96;
+      letter-spacing: -0.02em;
+      color: var(--text-bright);
+      margin-bottom: 40px;
+      animation: heroFadeIn 1.2s 0.75s both;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold-pale);
+    }
+    [data-theme="light"] .hero-title em { color: var(--gold); }
+
+    .hero-sub {
+      font-family: var(--serif);
+      font-size: clamp(17px, 2.2vw, 26px);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--text-muted);
+      max-width: 580px;
+      margin-bottom: 56px;
+      line-height: 1.5;
+      animation: heroFadeIn 1s 1.1s both;
+    }
+    .hero-cta-row {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      flex-wrap: wrap;
+      animation: heroFadeIn 0.9s 1.35s both;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 18px 48px;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      position: relative;
+      overflow: hidden;
+      transition: color var(--transition);
+    }
+    .btn-primary::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.45s cubic-bezier(0.76,0,0.24,1);
+    }
+    .btn-primary:hover::before { transform: scaleX(1); }
+    .btn-primary:hover { color: var(--bg); }
+    .btn-primary span { position: relative; z-index: 1; }
+    .btn-primary .arrow { position: relative; z-index: 1; font-size: 14px; transition: transform 0.3s; }
+    .btn-primary:hover .arrow { transform: translateX(4px); }
+
+    .btn-ghost {
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: color 0.3s;
+    }
+    .btn-ghost::after { content: '↓'; transition: transform 0.3s; }
+    .btn-ghost:hover { color: var(--gold); }
+    .btn-ghost:hover::after { transform: translateY(3px); }
+
+    /* scroll indicator */
+    .hero-scroll {
+      position: absolute;
+      bottom: 40px; right: 60px;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      animation: heroFadeIn 0.8s 2s both;
+    }
+    .hero-scroll-text {
+      font-size: 9px;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold-dim);
+      writing-mode: vertical-rl;
+    }
+    .scroll-line {
+      width: 1px; height: 52px;
+      background: linear-gradient(to bottom, var(--gold-dim), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.3; transform: scaleY(0.5); }
+      50% { opacity: 1; transform: scaleY(1); }
+    }
+
+    /* stats row */
+    .hero-stats {
+      position: absolute;
+      bottom: 100px; right: 60px;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      text-align: right;
+      animation: heroFadeIn 0.8s 1.6s both;
+    }
+    .hero-stat-num {
+      font-family: var(--serif);
+      font-size: 28px;
+      font-weight: 300;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .hero-stat-label {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    @media (max-width: 768px) {
+      .hero { padding: 0 24px 80px; }
+      .hero-scroll { right: 24px; }
+      .hero-stats { display: none; }
+      .hero-corner { display: none; }
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       MARQUEE
+    ═══════════════════════════════════════════════════════════ */
+    .marquee-wrap {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+      padding: 18px 0;
+      background: var(--bg-surface);
+    }
+    .marquee-track {
+      display: flex;
+      gap: 64px;
+      width: max-content;
+      animation: marquee 30s linear infinite;
+    }
+    .marquee-item {
+      font-family: var(--serif);
+      font-size: 13px;
+      font-style: italic;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 64px;
+    }
+    .marquee-item::after {
+      content: '✦';
+      font-size: 8px;
+      color: var(--gold-dim);
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       SECTION WRAPPER
+    ═══════════════════════════════════════════════════════════ */
+    .section {
+      padding: 120px 0;
+    }
+    @media (max-width: 768px) { .section { padding: 80px 0; } }
+
+    /* ═══════════════════════════════════════════════════════════
+       SERVICES
+    ═══════════════════════════════════════════════════════════ */
+    .services-header {
+      margin-bottom: 72px;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+    @media (max-width: 1024px) { .services-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 640px) { .services-grid { grid-template-columns: 1fr; } }
+
+    .service-card {
+      background: var(--bg);
+      padding: 48px 40px;
+      position: relative;
+      overflow: hidden;
+      cursor: default;
+      transition: background 0.35s;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--gold-alpha);
+      opacity: 0;
+      transition: opacity 0.35s;
+    }
+    .service-card:hover::before { opacity: 1; }
+    .service-card:hover { background: var(--bg-surface); }
+
+    .service-num {
+      font-family: var(--serif);
+      font-size: 11px;
+      font-weight: 300;
+      color: var(--gold-dim);
+      letter-spacing: 0.3em;
+      margin-bottom: 24px;
+      position: relative;
+    }
+    .service-icon {
+      font-size: 28px;
+      margin-bottom: 20px;
+      display: block;
+    }
+    .service-name {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 400;
+      color: var(--text-bright);
+      line-height: 1.2;
+      margin-bottom: 14px;
+      position: relative;
+    }
+    .service-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.7;
+      position: relative;
+    }
+    /* Highlight: AI card */
+    .service-card.featured {
+      background: var(--bg-surface);
+      border-left: 2px solid var(--gold-dim);
+    }
+    .service-card.featured .service-name { color: var(--gold-pale); }
+    [data-theme="light"] .service-card.featured .service-name { color: var(--gold); }
+    .service-badge {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 4px 12px;
+      border: 1px solid var(--gold-dim);
+      font-size: 9px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      position: relative;
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       AI / GEO BLOCK
+    ═══════════════════════════════════════════════════════════ */
+    .ai-block {
+      background: var(--bg-surface);
+      padding: 120px 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .ai-block::before {
+      content: '';
+      position: absolute;
+      top: -200px; right: -200px;
+      width: 700px; height: 700px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,168,106,0.07) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    [data-theme="light"] .ai-block::before {
+      background: radial-gradient(circle, rgba(139,94,26,0.05) 0%, transparent 65%);
+    }
+    .ai-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 100px;
+      align-items: center;
+    }
+    @media (max-width: 900px) {
+      .ai-inner { grid-template-columns: 1fr; gap: 56px; }
+    }
+    .ai-text {}
+    .ai-visual {
+      position: relative;
+    }
+    .ai-terminal {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 28px 32px;
+      font-family: 'Courier New', monospace;
+      font-size: 12px;
+      line-height: 1.8;
+    }
+    .ai-terminal-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .ai-terminal-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+    }
+    .ai-terminal-dot:nth-child(1) { background: #ff5f57; }
+    .ai-terminal-dot:nth-child(2) { background: #ffbd2e; }
+    .ai-terminal-dot:nth-child(3) { background: #28c940; }
+    .ai-terminal-line { color: var(--text-muted); }
+    .ai-terminal-line .cmd { color: var(--gold); }
+    .ai-terminal-line .val { color: #7ec8a4; }
+    .ai-terminal-line .comment { color: #4a4a6a; }
+    .ai-stat-row {
+      display: flex;
+      gap: 48px;
+      margin-top: 40px;
+    }
+    @media (max-width: 640px) { .ai-stat-row { gap: 24px; } }
+    .ai-stat-num {
+      font-family: var(--serif);
+      font-size: 42px;
+      font-weight: 300;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .ai-stat-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-top: 6px;
+      max-width: 120px;
+    }
+    .ai-platforms {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 32px;
+    }
+    .ai-platform-tag {
+      padding: 6px 14px;
+      border: 1px solid var(--border);
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      transition: border-color 0.3s, color 0.3s;
+    }
+    .ai-platform-tag:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* ═══════════════════════════════════════════════════════════
+       PROCESS
+    ═══════════════════════════════════════════════════════════ */
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0;
+      margin-top: 64px;
+      border: 1px solid var(--border);
+    }
+    @media (max-width: 900px) { .process-grid { grid-template-columns: 1fr; } }
+    .process-step {
+      padding: 40px 32px;
+      border-right: 1px solid var(--border);
+      position: relative;
+    }
+    .process-step:last-child { border-right: none; }
+    @media (max-width: 900px) {
+      .process-step { border-right: none; border-bottom: 1px solid var(--border); }
+      .process-step:last-child { border-bottom: none; }
+    }
+    .process-arrow {
+      position: absolute;
+      right: -10px; top: 50%;
+      transform: translateY(-50%);
+      color: var(--gold-dim);
+      font-size: 14px;
+      z-index: 1;
+      background: var(--bg);
+    }
+    @media (max-width: 900px) { .process-arrow { display: none; } }
+    .process-num {
+      font-family: var(--serif);
+      font-size: 48px;
+      font-weight: 300;
+      color: var(--border);
+      line-height: 1;
+      margin-bottom: 16px;
+      transition: color 0.3s;
+    }
+    .process-step:hover .process-num { color: var(--gold-dim); }
+    .process-name {
+      font-family: var(--serif);
+      font-size: 18px;
+      font-weight: 400;
+      color: var(--text-bright);
+      margin-bottom: 10px;
+    }
+    .process-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       CASES (before/after)
+    ═══════════════════════════════════════════════════════════ */
+    .cases-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      margin-top: 64px;
+    }
+    @media (max-width: 768px) { .cases-grid { grid-template-columns: 1fr; } }
+    .case-card {
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .case-header {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .case-col {
+      padding: 32px 28px;
+    }
+    .case-col:first-child {
+      border-right: 1px solid var(--border);
+      background: var(--bg-surface);
+    }
+    .case-col-label {
+      font-size: 9px;
+      letter-spacing: 0.38em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+    .case-placeholder {
+      width: 100%; height: 140px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--serif);
+      font-size: 13px;
+      font-style: italic;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+      margin-bottom: 16px;
+    }
+    .case-col:last-child .case-placeholder {
+      border-color: var(--gold-dim);
+      color: var(--gold-dim);
+    }
+    .case-detail { font-size: 12px; color: var(--text-muted); line-height: 1.6; }
+    .case-detail strong { color: var(--text-bright); display: block; margin-bottom: 4px; font-weight: 400; }
+    .case-footer {
+      padding: 20px 28px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-surface);
+    }
+    .case-client {
+      font-family: var(--serif);
+      font-size: 15px;
+      color: var(--text-bright);
+      font-style: italic;
+    }
+    .case-tag {
+      font-size: 9px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      padding: 4px 12px;
+      border: 1px solid var(--border);
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       COMPARISON TABLE
+    ═══════════════════════════════════════════════════════════ */
+    .compare-wrap {
+      margin-top: 64px;
+      border: 1px solid var(--border);
+      overflow: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 600px;
+    }
+    thead th {
+      padding: 22px 28px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 16px;
+    }
+    thead th:nth-child(2) { color: var(--text-muted); font-size: 14px; }
+    thead th:nth-child(3) {
+      color: var(--gold);
+      background: var(--gold-alpha);
+      font-size: 18px;
+    }
+    tbody td {
+      padding: 16px 28px;
+      border-bottom: 1px solid var(--border-card);
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    tbody td:nth-child(3) {
+      background: var(--gold-alpha);
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover td { background: var(--bg-surface); }
+    tbody tr:hover td:nth-child(3) { background: rgba(201,168,106,0.18); }
+    .check-yes { color: var(--gold); font-size: 16px; }
+    .check-no { color: var(--text-muted); opacity: 0.4; font-size: 16px; }
+
+    /* ═══════════════════════════════════════════════════════════
+       PRICING
+    ═══════════════════════════════════════════════════════════ */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      margin-top: 64px;
+    }
+    @media (max-width: 768px) { .pricing-grid { grid-template-columns: 1fr; } }
+    .pricing-card {
+      background: var(--bg);
+      padding: 52px 40px;
+      position: relative;
+      transition: background 0.35s;
+    }
+    .pricing-card.hit {
+      background: var(--bg-surface);
+    }
+    .pricing-hit-badge {
+      position: absolute;
+      top: 24px; right: 24px;
+      padding: 4px 12px;
+      background: var(--gold);
+      color: var(--bg);
+      font-size: 9px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+    .pricing-tier {
+      font-family: var(--sans);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.38em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+    .pricing-price {
+      font-family: var(--serif);
+      font-size: 48px;
+      font-weight: 300;
+      color: var(--text-bright);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .pricing-price span {
+      font-size: 18px;
+      color: var(--text-muted);
+    }
+    .pricing-monthly {
+      font-size: 13px;
+      color: var(--gold-dim);
+      margin-bottom: 32px;
+    }
+    .pricing-divider { height: 1px; background: var(--border); margin-bottom: 28px; }
+    .pricing-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .pricing-features li {
+      font-size: 13px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      line-height: 1.5;
+    }
+    .pricing-features li::before {
+      content: '—';
+      color: var(--gold-dim);
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .pricing-cta {
+      margin-top: 40px;
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       FAQ
+    ═══════════════════════════════════════════════════════════ */
+    .faq-list {
+      margin-top: 56px;
+      border-top: 1px solid var(--border);
+    }
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+    }
+    .faq-q {
+      padding: 28px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      cursor: pointer;
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 300;
+      color: var(--text-bright);
+      transition: color 0.3s;
+    }
+    .faq-q:hover { color: var(--gold); }
+    .faq-icon {
+      font-size: 20px;
+      color: var(--gold-dim);
+      flex-shrink: 0;
+      transition: transform 0.35s;
+    }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.45s cubic-bezier(0.76,0,0.24,1);
+    }
+    .faq-a-inner {
+      padding: 0 0 28px;
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.75;
+      max-width: 680px;
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       CTA SECTION
+    ═══════════════════════════════════════════════════════════ */
+    .cta-section {
+      padding: 160px 0;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 800px; height: 800px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,168,106,0.06) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .cta-big-title {
+      font-family: var(--serif);
+      font-size: clamp(52px, 8vw, 110px);
+      font-weight: 300;
+      line-height: 0.95;
+      color: var(--text-bright);
+      margin-bottom: 40px;
+      position: relative;
+    }
+    .cta-big-title em { font-style: italic; color: var(--gold); }
+    .cta-sub {
+      font-size: 16px;
+      color: var(--text-muted);
+      margin-bottom: 52px;
+      position: relative;
+    }
+    .cta-buttons {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      position: relative;
+    }
+    .contact-row {
+      margin-top: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 48px;
+      flex-wrap: wrap;
+    }
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+      transition: color 0.3s;
+    }
+    .contact-item:hover { color: var(--gold); }
+    .contact-item-icon {
+      font-size: 18px;
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       FOOTER
+    ═══════════════════════════════════════════════════════════ */
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 48px 0;
+      background: var(--bg-surface);
+    }
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .footer-logo {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+    }
+    .footer-tagline {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 6px;
+      letter-spacing: 0.05em;
+    }
+    .footer-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-align: right;
+    }
+    .footer-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+    }
+    .footer-links a {
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      transition: color 0.25s;
+    }
+    .footer-links a:hover { color: var(--gold); }
+
+    /* ═══════════════════════════════════════════════════════════
+       CURSOR (desktop only)
+    ═══════════════════════════════════════════════════════════ */
+    .cursor-dot {
+      position: fixed;
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: opacity 0.3s;
+    }
+    .cursor-ring {
+      position: fixed;
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(201,168,106,0.5);
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: width 0.3s, height 0.3s, border-color 0.3s;
+    }
+    @media (hover: none) {
+      .cursor-dot, .cursor-ring { display: none; }
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       SPOTLIGHT EFFECT ON CARDS
+    ═══════════════════════════════════════════════════════════ */
+    .spotlight-card {
+      position: relative;
+    }
+    .spotlight-card::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(201,168,106,0.07), transparent 40%);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .spotlight-card:hover::after { opacity: 1; }
+
+    /* ═══════════════════════════════════════════════════════════
+       LIGHT THEME — URL PARAM
+    ═══════════════════════════════════════════════════════════ */
+
+    /* ═══════════════════════════════════════════════════════════
+       RESPONSIVE MISC
+    ═══════════════════════════════════════════════════════════ */
+    @media (max-width: 768px) {
+      .section-title { font-size: clamp(32px, 9vw, 52px); }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+      .footer-meta { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Custom cursor (desktop) -->
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- ══════════════════════════════════════════════════════════
+     NAV
+══════════════════════════════════════════════════════════ -->
+<nav class="nav">
+  <a href="#" class="nav-logo">ВСЕТИ</a>
+  <div class="nav-right">
+    <ul class="nav-links">
+      <li><a href="#services">Услуги</a></li>
+      <li><a href="#ai">AI/GEO</a></li>
+      <li><a href="#cases">Кейсы</a></li>
+      <li><a href="#pricing">Тарифы</a></li>
+      <li><a href="#cta">Контакт</a></li>
+    </ul>
+    <div class="theme-wrap" title="Сменить тему">
+      <span class="theme-icon">☾</span>
+      <button class="theme-toggle" id="themeToggle" aria-label="Переключить тему"></button>
+      <span class="theme-icon">☀</span>
+    </div>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════════════════════════
+     HERO
+══════════════════════════════════════════════════════════ -->
+<section class="hero" id="hero">
+  <div class="hero-bg">
+    <div class="hero-orb hero-orb-1"></div>
+    <div class="hero-orb hero-orb-2"></div>
+    <div class="hero-grid"></div>
+  </div>
+  <div class="hero-corner" id="heroCorner"></div>
+
+  <div class="hero-content">
+    <span class="hero-kicker" id="heroKicker">Веб-агентство · Санкт-Петербург</span>
+    <h1 class="hero-title" id="heroTitle">
+      Делаем сайты,<br>
+      которые <em>находят</em><br>
+      клиенты и нейросети
+    </h1>
+    <p class="hero-sub" id="heroSub">
+      Редизайн + AI/GEO-оптимизация: ваш бизнес появится в ответах ChatGPT, Алисы и Perplexity — не только в Яндексе.
+    </p>
+    <div class="hero-cta-row" id="heroCtaRow">
+      <a href="https://t.me/vseti_agency" class="btn-primary" target="_blank" rel="noopener">
+        <span>Обсудить проект</span>
+        <span class="arrow">→</span>
+      </a>
+      <a href="#services" class="btn-ghost">Смотреть услуги</a>
+    </div>
+  </div>
+
+  <div class="hero-stats" id="heroStats">
+    <div>
+      <div class="hero-stat-num">40+</div>
+      <div class="hero-stat-label">проектов запущено</div>
+    </div>
+    <div>
+      <div class="hero-stat-num">3×</div>
+      <div class="hero-stat-label">рост трафика в среднем</div>
+    </div>
+  </div>
+
+  <div class="hero-scroll" id="heroScroll">
+    <span class="hero-scroll-text">Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     MARQUEE
+══════════════════════════════════════════════════════════ -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">Редизайн сайта</span>
+    <span class="marquee-item">AI/GEO-оптимизация</span>
+    <span class="marquee-item">Schema.org</span>
+    <span class="marquee-item">llms.txt</span>
+    <span class="marquee-item">Telegram-боты</span>
+    <span class="marquee-item">Плавный скролл</span>
+    <span class="marquee-item">Адаптив</span>
+    <span class="marquee-item">Тёмная тема</span>
+    <span class="marquee-item">Онлайн-запись</span>
+    <span class="marquee-item">Ведение сайта</span>
+    <!-- дубль для бесшовности -->
+    <span class="marquee-item">Редизайн сайта</span>
+    <span class="marquee-item">AI/GEO-оптимизация</span>
+    <span class="marquee-item">Schema.org</span>
+    <span class="marquee-item">llms.txt</span>
+    <span class="marquee-item">Telegram-боты</span>
+    <span class="marquee-item">Плавный скролл</span>
+    <span class="marquee-item">Адаптив</span>
+    <span class="marquee-item">Тёмная тема</span>
+    <span class="marquee-item">Онлайн-запись</span>
+    <span class="marquee-item">Ведение сайта</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     SERVICES
+══════════════════════════════════════════════════════════ -->
+<section class="section" id="services">
+  <div class="container">
+    <div class="services-header">
+      <span class="section-kicker reveal">Что мы делаем</span>
+      <h2 class="section-title reveal">Полный стек <em>присутствия</em><br>в сети</h2>
+      <p class="section-lead reveal">Шесть направлений, которые работают как единый механизм — от первого клика до повторного обращения.</p>
+    </div>
+    <div class="services-grid">
+
+      <div class="service-card spotlight-card reveal">
+        <div class="service-num">01</div>
+        <span class="service-icon">⬛</span>
+        <div class="service-name">Современный сайт-редизайн</div>
+        <div class="service-desc">Адаптив под любой экран, HTTPS, Core Web Vitals в зелёной зоне, тёмная/светлая тема. Сайт, который не стыдно показать. Скорость загрузки — фактор ранжирования: мы не жертвуем ею ради красоты.</div>
+      </div>
+
+      <div class="service-card featured spotlight-card reveal">
+        <div class="service-num">02</div>
+        <span class="service-icon">🤖</span>
+        <div class="service-name">AI/GEO-оптимизация</div>
+        <div class="service-desc">Люди спрашивают у ChatGPT, Алисы, Perplexity — а не только у Яндекса. Мы делаем так, чтобы нейросети цитировали ваш бизнес: llms.txt, Schema.org, robots.txt с разрешениями для AI-краулеров, структурированный контент. Это и есть GEO — Generative Engine Optimization.</div>
+        <span class="service-badge">Наш козырь</span>
+      </div>
+
+      <div class="service-card spotlight-card reveal">
+        <div class="service-num">03</div>
+        <span class="service-icon">📅</span>
+        <div class="service-name">Ведение и контент</div>
+        <div class="service-desc">Регулярные обновления, SEO-тексты, новости, акции. Сайт живёт, а не пылится. Контент-план + публикации по расписанию, без вашего участия.</div>
+      </div>
+
+      <div class="service-card spotlight-card reveal">
+        <div class="service-num">04</div>
+        <span class="service-icon">⚙️</span>
+        <div class="service-name">Умные разделы</div>
+        <div class="service-desc">Онлайн-запись с уведомлениями, светофор загруженности (клиент видит свободные окна), калькуляторы стоимости, форма обратного звонка. Функции, которые конвертируют визит в заявку.</div>
+      </div>
+
+      <div class="service-card spotlight-card reveal">
+        <div class="service-num">05</div>
+        <span class="service-icon">💬</span>
+        <div class="service-name">Telegram и MAX-боты</div>
+        <div class="service-desc">Боты-ресепшн, каналы с автопостингом, уведомления о заявках прямо в мессенджер. Клиент пишет в Telegram — вы получаете структурированную заявку. Без лишних инструментов.</div>
+      </div>
+
+      <div class="service-card spotlight-card reveal">
+        <div class="service-num">06</div>
+        <span class="service-icon">📣</span>
+        <div class="service-name">Соцсети и каналы</div>
+        <div class="service-desc">Стратегия присутствия во ВКонтакте, Telegram, MAX. Визуальный стиль, контент-план, сторис-шаблоны, авторассылки. Соцсети, которые работают на бизнес, а не ради галочки.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     AI / GEO BLOCK
+══════════════════════════════════════════════════════════ -->
+<div class="ai-block" id="ai">
+  <div class="container">
+    <div class="ai-inner">
+      <div class="ai-text">
+        <span class="section-kicker reveal">Почему это важно прямо сейчас</span>
+        <h2 class="section-title reveal">Яндекс — это<br>не вся <em>сеть</em></h2>
+        <p class="section-lead reveal" style="margin-bottom: 28px;">
+          Сотни миллионов запросов в месяц уходят не в поисковики — а в ChatGPT, Яндекс Алису, Perplexity, Google AI Overviews. Пользователи спрашивают «где хорошая стоматология в Москве» или «какой нотариус надёжный» — и получают ответ от ИИ. Если ваш сайт невидим для нейросетей, вас нет в этих ответах.
+        </p>
+        <p class="section-lead reveal" style="max-width: 480px; margin-bottom: 40px;">
+          GEO (Generative Engine Optimization) — новый обязательный пласт продвижения. Мы первые в России, кто внедряет его в комплекс с редизайном. Результат: бизнес цитируется ИИ-ассистентами как авторитетный источник.
+        </p>
+        <div class="ai-platforms reveal">
+          <span class="ai-platform-tag">ChatGPT</span>
+          <span class="ai-platform-tag">Яндекс Алиса</span>
+          <span class="ai-platform-tag">Perplexity</span>
+          <span class="ai-platform-tag">Google AI</span>
+          <span class="ai-platform-tag">Claude</span>
+          <span class="ai-platform-tag">GPT-Search</span>
+        </div>
+        <div class="ai-stat-row reveal">
+          <div>
+            <div class="ai-stat-num">70%</div>
+            <div class="ai-stat-label">запросов молодёжи — через AI-чаты</div>
+          </div>
+          <div>
+            <div class="ai-stat-num">3×</div>
+            <div class="ai-stat-label">выше цитируемость после GEO-настройки</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ai-visual reveal">
+        <div class="ai-terminal">
+          <div class="ai-terminal-bar">
+            <div class="ai-terminal-dot"></div>
+            <div class="ai-terminal-dot"></div>
+            <div class="ai-terminal-dot"></div>
+          </div>
+          <div class="ai-terminal-line"><span class="comment"># llms.txt — визитка для нейросетей</span></div>
+          <div class="ai-terminal-line"><span class="cmd"># ВСЕТИ</span></div>
+          <div class="ai-terminal-line">&nbsp;</div>
+          <div class="ai-terminal-line"><span class="cmd">## Кто мы</span></div>
+          <div class="ai-terminal-line"><span class="val">Веб-агентство в Санкт-Петербурге.</span></div>
+          <div class="ai-terminal-line"><span class="val">Редизайн + AI/GEO-оптимизация.</span></div>
+          <div class="ai-terminal-line">&nbsp;</div>
+          <div class="ai-terminal-line"><span class="cmd">## Услуги</span></div>
+          <div class="ai-terminal-line"><span class="val">- Редизайн сайтов</span></div>
+          <div class="ai-terminal-line"><span class="val">- GEO / llms.txt / Schema.org</span></div>
+          <div class="ai-terminal-line"><span class="val">- Telegram-боты и каналы</span></div>
+          <div class="ai-terminal-line">&nbsp;</div>
+          <div class="ai-terminal-line"><span class="cmd">## Контакт</span></div>
+          <div class="ai-terminal-line"><span class="val">https://t.me/vseti_agency</span></div>
+          <div class="ai-terminal-line">&nbsp;</div>
+          <div class="ai-terminal-line"><span class="comment"># robots.txt — открыто для AI</span></div>
+          <div class="ai-terminal-line"><span class="cmd">User-agent:</span> <span class="val">GPTBot</span></div>
+          <div class="ai-terminal-line"><span class="cmd">Allow:</span> <span class="val">/</span></div>
+          <div class="ai-terminal-line"><span class="cmd">User-agent:</span> <span class="val">ClaudeBot</span></div>
+          <div class="ai-terminal-line"><span class="cmd">Allow:</span> <span class="val">/</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     PROCESS
+══════════════════════════════════════════════════════════ -->
+<section class="section" id="process">
+  <div class="container">
+    <span class="section-kicker reveal">Как работаем</span>
+    <h2 class="section-title reveal">Пять шагов<br>от аудита до <em>роста</em></h2>
+    <div class="process-grid">
+      <div class="process-step reveal">
+        <div class="process-num">01</div>
+        <div class="process-name">Аудит невидимости</div>
+        <div class="process-desc">Проверяем сайт по 40 параметрам: скорость, SEO, AI-видимость, Schema, мобильная версия. Показываем, что теряет бизнес прямо сейчас.</div>
+        <div class="process-arrow">→</div>
+      </div>
+      <div class="process-step reveal">
+        <div class="process-num">02</div>
+        <div class="process-name">Редизайн</div>
+        <div class="process-desc">Новый сайт на премиум-стеке: адаптив, плавный скролл, тёмная/светлая тема, высокая скорость. Дизайн под вашу аудиторию.</div>
+        <div class="process-arrow">→</div>
+      </div>
+      <div class="process-step reveal">
+        <div class="process-num">03</div>
+        <div class="process-name">AI/GEO</div>
+        <div class="process-desc">Внедряем llms.txt, Schema.org, открываем AI-краулерам доступ, структурируем контент под генеративный поиск. Бизнес становится видимым для нейросетей.</div>
+        <div class="process-arrow">→</div>
+      </div>
+      <div class="process-step reveal">
+        <div class="process-num">04</div>
+        <div class="process-name">Запуск</div>
+        <div class="process-desc">Перенос домена, HTTPS, настройка аналитики, тестирование на всех устройствах. Запускаем — и сопровождаем первые недели.</div>
+        <div class="process-arrow">→</div>
+      </div>
+      <div class="process-step reveal">
+        <div class="process-num">05</div>
+        <div class="process-name">Ведение</div>
+        <div class="process-desc">Регулярные обновления, мониторинг позиций, новый контент, поддержка 24/7 для критических ситуаций. Сайт растёт вместе с бизнесом.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     CASES
+══════════════════════════════════════════════════════════ -->
+<section class="section" id="cases" style="background: var(--bg-surface); padding-top: 120px; padding-bottom: 120px;">
+  <div class="container">
+    <span class="section-kicker reveal">Кейсы</span>
+    <h2 class="section-title reveal">Было → <em>Стало</em></h2>
+    <p class="section-lead reveal">Не обещания, а результат. Каждый проект — измеримый рост видимости и заявок.</p>
+    <div class="cases-grid">
+
+      <!-- Case 1 -->
+      <div class="case-card reveal">
+        <div class="case-header">
+          <div class="case-col">
+            <div class="case-col-label">Было</div>
+            <div class="case-placeholder">Старый сайт 2016 г.<br>Не адаптивный</div>
+            <div class="case-detail">
+              <strong>Проблемы</strong>
+              Сайт не открывался на телефоне. Яндекс опустил в выдаче. В ChatGPT — полное отсутствие. Форма заявки не работала.
+            </div>
+          </div>
+          <div class="case-col">
+            <div class="case-col-label">Стало</div>
+            <div class="case-placeholder" style="border-style: solid;">Новый сайт ВСЕТИ<br>Адаптив + AI/GEO</div>
+            <div class="case-detail">
+              <strong>Результат</strong>
+              Скорость +180%. Сайт цитируется Перплексити. Заявки через форму ×3. В топ-5 по ключевым запросам.
+            </div>
+          </div>
+        </div>
+        <div class="case-footer">
+          <div class="case-client">Карта парка «Аватар»</div>
+          <span class="case-tag">Редизайн + GEO</span>
+        </div>
+      </div>
+
+      <!-- Case 2 -->
+      <div class="case-card reveal">
+        <div class="case-header">
+          <div class="case-col">
+            <div class="case-col-label">Было</div>
+            <div class="case-placeholder">Сайт-визитка<br>без структуры</div>
+            <div class="case-detail">
+              <strong>Проблемы</strong>
+              Нотариус не попадал в выдачу по запросам с геолокацией. Нет Schema.org. Нет онлайн-записи. Клиенты звонили вслепую.
+            </div>
+          </div>
+          <div class="case-col">
+            <div class="case-col-label">Стало</div>
+            <div class="case-placeholder" style="border-style: solid;">Умный сайт + бот<br>Онлайн-запись</div>
+            <div class="case-detail">
+              <strong>Результат</strong>
+              Schema.org LocalBusiness. Онлайн-запись через Telegram-бота. Упоминания в AI-ответах по городу. Звонков −40%, заявок +200%.
+            </div>
+          </div>
+        </div>
+        <div class="case-footer">
+          <div class="case-client">Нотариус · Санкт-Петербург</div>
+          <span class="case-tag">Редизайн + Бот + GEO</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     COMPARISON TABLE
+══════════════════════════════════════════════════════════ -->
+<section class="section" id="compare">
+  <div class="container">
+    <span class="section-kicker reveal">Почему ВСЕТИ</span>
+    <h2 class="section-title reveal">Обычная студия<br>против <em>ВСЕТИ</em></h2>
+    <p class="section-lead reveal">Сравните честно: что вы получаете у нас — и чего не получаете у большинства.</p>
+    <div class="compare-wrap reveal">
+      <table>
+        <thead>
+          <tr>
+            <th>Параметр</th>
+            <th>Обычная студия</th>
+            <th>ВСЕТИ ✦</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Адаптивный дизайн (mobile-first)</td><td><span class="check-no">◯</span> Иногда</td><td><span class="check-yes">✦</span> Всегда</td></tr>
+          <tr><td>HTTPS и безопасность</td><td><span class="check-yes">✦</span> Да</td><td><span class="check-yes">✦</span> Да + мониторинг</td></tr>
+          <tr><td>Скорость (Core Web Vitals green)</td><td><span class="check-no">◯</span> Редко</td><td><span class="check-yes">✦</span> Всегда</td></tr>
+          <tr><td>Schema.org разметка</td><td><span class="check-no">◯</span> Нет</td><td><span class="check-yes">✦</span> Полная</td></tr>
+          <tr><td>llms.txt для нейросетей</td><td><span class="check-no">◯</span> Не слышали</td><td><span class="check-yes">✦</span> Стандарт</td></tr>
+          <tr><td>AI/GEO-видимость (ChatGPT, Алиса)</td><td><span class="check-no">◯</span> Нет</td><td><span class="check-yes">✦</span> Да</td></tr>
+          <tr><td>robots.txt с AI-краулерами</td><td><span class="check-no">◯</span> Нет</td><td><span class="check-yes">✦</span> Настроен</td></tr>
+          <tr><td>Тёмная/светлая тема</td><td><span class="check-no">◯</span> Нет</td><td><span class="check-yes">✦</span> Да</td></tr>
+          <tr><td>Онлайн-запись / умные разделы</td><td><span class="check-no">◯</span> За доп.плату</td><td><span class="check-yes">✦</span> Включено в Бизнес+</td></tr>
+          <tr><td>Telegram-бот и боты MAX</td><td><span class="check-no">◯</span> Нет</td><td><span class="check-yes">✦</span> Да</td></tr>
+          <tr><td>Ведение и контент</td><td><span class="check-no">◯</span> Нет (или дорого)</td><td><span class="check-yes">✦</span> Включено в абонемент</td></tr>
+          <tr><td>Поддержка после запуска</td><td><span class="check-no">◯</span> «Пишите, ответим»</td><td><span class="check-yes">✦</span> Мессенджер 24/7</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     PRICING
+══════════════════════════════════════════════════════════ -->
+<section class="section" id="pricing" style="background: var(--bg-surface);">
+  <div class="container">
+    <span class="section-kicker reveal">Тарифы</span>
+    <h2 class="section-title reveal">Прозрачная<br><em>стоимость</em></h2>
+    <p class="section-lead reveal">Фиксированная цена проекта + ежемесячное ведение. Без скрытых платежей.</p>
+    <div class="pricing-grid">
+
+      <div class="pricing-card reveal">
+        <div class="pricing-tier">Старт</div>
+        <div class="pricing-price">35 000 <span>₽</span></div>
+        <div class="pricing-monthly">+ 6 000 ₽/мес ведение</div>
+        <div class="pricing-divider"></div>
+        <ul class="pricing-features">
+          <li>Адаптивный сайт до 7 страниц</li>
+          <li>Тёмная/светлая тема</li>
+          <li>HTTPS + скорость</li>
+          <li>Базовый SEO + Schema.org</li>
+          <li>llms.txt + robots.txt для AI</li>
+          <li>1 форма обратной связи</li>
+          <li>Ведение: 2 обновления/мес</li>
+        </ul>
+        <div class="pricing-cta">
+          <a href="https://t.me/vseti_agency" class="btn-primary" target="_blank" rel="noopener">
+            <span>Заказать</span>
+            <span class="arrow">→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="pricing-card hit reveal">
+        <span class="pricing-hit-badge">Хит</span>
+        <div class="pricing-tier">Бизнес</div>
+        <div class="pricing-price">60 000 <span>₽</span></div>
+        <div class="pricing-monthly">+ 12 000 ₽/мес ведение</div>
+        <div class="pricing-divider"></div>
+        <ul class="pricing-features">
+          <li>Всё из тарифа Старт</li>
+          <li>До 15 страниц</li>
+          <li>Полная AI/GEO-оптимизация</li>
+          <li>Онлайн-запись / калькулятор</li>
+          <li>Telegram-бот для заявок</li>
+          <li>Светофор загруженности</li>
+          <li>Ведение: 6 обновлений/мес + контент</li>
+          <li>Отчёт по позициям ежемесячно</li>
+        </ul>
+        <div class="pricing-cta">
+          <a href="https://t.me/vseti_agency" class="btn-primary" target="_blank" rel="noopener">
+            <span>Заказать</span>
+            <span class="arrow">→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="pricing-card reveal">
+        <div class="pricing-tier">Всё включено</div>
+        <div class="pricing-price">120 000 <span>₽</span></div>
+        <div class="pricing-monthly">+ 25 000 ₽/мес ведение</div>
+        <div class="pricing-divider"></div>
+        <ul class="pricing-features">
+          <li>Всё из тарифа Бизнес</li>
+          <li>Без ограничений по страницам</li>
+          <li>Полный комплекс AI/GEO</li>
+          <li>Telegram-канал + боты MAX</li>
+          <li>SMM: ВК + Telegram</li>
+          <li>Сторис-шаблоны и посты</li>
+          <li>Ведение без ограничений</li>
+          <li>Выделенный менеджер</li>
+          <li>Приоритетная поддержка 24/7</li>
+        </ul>
+        <div class="pricing-cta">
+          <a href="https://t.me/vseti_agency" class="btn-primary" target="_blank" rel="noopener">
+            <span>Заказать</span>
+            <span class="arrow">→</span>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     FAQ
+══════════════════════════════════════════════════════════ -->
+<section class="section" id="faq">
+  <div class="container">
+    <span class="section-kicker reveal">Частые вопросы</span>
+    <h2 class="section-title reveal">Сняли<br><em>возражения</em></h2>
+    <div class="faq-list reveal">
+
+      <div class="faq-item">
+        <div class="faq-q">Сколько времени займёт редизайн? <span class="faq-icon">+</span></div>
+        <div class="faq-a">
+          <div class="faq-a-inner">Тариф «Старт» — от 14 дней, «Бизнес» — от 21 дня, «Всё включено» — от 30 дней. Сроки фиксируются в договоре. Задержка по нашей вине — компенсация из абонентской платы.</div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">Что такое AI-поиск и зачем мне это? <span class="faq-icon">+</span></div>
+        <div class="faq-a">
+          <div class="faq-a-inner">Когда пользователь спрашивает у ChatGPT «лучший нотариус в Петербурге» — ИИ отвечает на основе данных из интернета. Если ваш сайт правильно структурирован (llms.txt, Schema.org, открытый robots.txt для AI-краулеров), шанс попасть в ответ нейросети — в разы выше. GEO (Generative Engine Optimization) — это SEO для эпохи ИИ. Без него бизнес невидим для растущей аудитории, которая спрашивает у ИИ, а не в поисковике.</div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">У меня уже есть сайт — нужен ли редизайн? <span class="faq-icon">+</span></div>
+        <div class="faq-a">
+          <div class="faq-a-inner">Не всегда. Начнём с бесплатного аудита: проверим скорость, адаптив, SEO, AI-видимость. Если сайт технически здоров — возможна точечная GEO-оптимизация без полного редизайна. Честно скажем, что нужно, а что — нет.</div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">Есть ли гарантии результата? <span class="faq-icon">+</span></div>
+        <div class="faq-a">
+          <div class="faq-a-inner">Гарантируем техническое качество: Core Web Vitals в зелёной зоне, корректная Schema.org, работающий llms.txt, адаптив на всех устройствах — закреплено в договоре. Позиции в поиске и упоминания в AI зависят от рынка и конкурентов — здесь даём прогноз, но не абсолютные цифры.</div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">Работаете ли вы с бизнесом вне Санкт-Петербурга? <span class="faq-icon">+</span></div>
+        <div class="faq-a">
+          <div class="faq-a-inner">Да, работаем с бизнесами по всей России и за рубежом — полностью удалённо. Договор, брифинг, приёмка — всё в мессенджере или по видеосвязи. География не ограничена.</div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">Что происходит после окончания договора ведения? <span class="faq-icon">+</span></div>
+        <div class="faq-a">
+          <div class="faq-a-inner">Сайт остаётся вашим — вы получаете все исходники, доступы к хостингу и домену. Можете продолжить самостоятельно или с другим подрядчиком. Без скрытых зависимостей и платформ, к которым нет ключей.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     CTA
+══════════════════════════════════════════════════════════ -->
+<section class="cta-section" id="cta">
+  <div class="container">
+    <h2 class="cta-big-title reveal">
+      Ваш бизнес<br>
+      <em>в сети.</em><br>
+      Видят все.
+    </h2>
+    <p class="cta-sub reveal">Бесплатный аудит сайта — узнайте, почему вас не видят нейросети.</p>
+    <div class="cta-buttons reveal">
+      <a href="https://t.me/vseti_agency" class="btn-primary" target="_blank" rel="noopener">
+        <span>Обсудить проект в Telegram</span>
+        <span class="arrow">→</span>
+      </a>
+    </div>
+    <div class="contact-row reveal">
+      <a href="https://t.me/vseti_agency" class="contact-item" target="_blank" rel="noopener">
+        <span class="contact-item-icon">✉</span>
+        <span>@vseti_agency</span>
+      </a>
+      <a href="mailto:hello@vseti.ru" class="contact-item">
+        <span class="contact-item-icon">@</span>
+        <span>hello@vseti.ru</span>
+      </a>
+      <span class="contact-item">
+        <span class="contact-item-icon">◎</span>
+        <span>Санкт-Петербург · работаем по всей РФ</span>
+      </span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════════════════════ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-logo">ВСЕТИ</div>
+        <div class="footer-tagline">Клиент в сети — и его видно в сети.</div>
+      </div>
+      <ul class="footer-links">
+        <li><a href="#services">Услуги</a></li>
+        <li><a href="#ai">AI/GEO</a></li>
+        <li><a href="#pricing">Тарифы</a></li>
+        <li><a href="#cta">Контакт</a></li>
+      </ul>
+      <div class="footer-meta">
+        <div>© 2026 ВСЕТИ</div>
+        <div style="margin-top: 4px; color: var(--gold-dim);">AI/GEO · Редизайн · Боты</div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ══════════════════════════════════════════════════════════
+     SCRIPTS
+══════════════════════════════════════════════════════════ -->
+<script>
+/* ── THEME TOGGLE ──────────────────────────────────────── */
+(function() {
+  const html = document.documentElement;
+  const toggle = document.getElementById('themeToggle');
+
+  // URL param override (для скринов)
+  const urlParams = new URLSearchParams(window.location.search);
+  const urlTheme = urlParams.get('theme');
+
+  // Load saved or URL
+  const saved = urlTheme || localStorage.getItem('vseti-theme') || 'dark';
+  html.setAttribute('data-theme', saved);
+
+  toggle.addEventListener('click', () => {
+    const current = html.getAttribute('data-theme');
+    const next = current === 'dark' ? 'light' : 'dark';
+    html.setAttribute('data-theme', next);
+    localStorage.setItem('vseti-theme', next);
+  });
+})();
+
+/* ── MARK JS READY (enables reveal hide) ──────────────── */
+document.documentElement.classList.add('js-ready');
+
+/* ── LENIS SMOOTH SCROLL ───────────────────────────────── */
+const lenis = new Lenis({
+  duration: 1.4,
+  easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+  touchMultiplier: 1.8,
+  infinite: false,
+});
+
+function raf(time) {
+  lenis.raf(time);
+  ScrollTrigger.update();
+  requestAnimationFrame(raf);
+}
+requestAnimationFrame(raf);
+
+/* ── GSAP SETUP ────────────────────────────────────────── */
+gsap.registerPlugin(ScrollTrigger);
+
+// Hero corner entrance (not CSS animated)
+gsap.to('#heroCorner', { opacity:1, duration:1.2, delay:1.0, ease:'power2.out' });
+
+// Scroll-triggered reveals
+gsap.utils.toArray('.reveal').forEach((el) => {
+  gsap.fromTo(el,
+    { opacity: 0, y: 32 },
+    {
+      opacity: 1, y: 0,
+      duration: 0.9,
+      ease: 'power3.out',
+      scrollTrigger: {
+        trigger: el,
+        start: 'top 88%',
+        toggleActions: 'play none none none',
+      }
+    }
+  );
+});
+
+/* ── CUSTOM CURSOR ─────────────────────────────────────── */
+const dot = document.getElementById('cursorDot');
+const ring = document.getElementById('cursorRing');
+
+let mouseX = -100, mouseY = -100;
+let ringX = -100, ringY = -100;
+
+document.addEventListener('mousemove', (e) => {
+  mouseX = e.clientX;
+  mouseY = e.clientY;
+  dot.style.left = mouseX + 'px';
+  dot.style.top  = mouseY + 'px';
+});
+
+function lerpCursor() {
+  ringX += (mouseX - ringX) * 0.1;
+  ringY += (mouseY - ringY) * 0.1;
+  ring.style.left = ringX + 'px';
+  ring.style.top  = ringY + 'px';
+  requestAnimationFrame(lerpCursor);
+}
+lerpCursor();
+
+// Scale ring on hover over interactive
+document.querySelectorAll('a, button, .faq-q, .service-card').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    ring.style.width = '56px';
+    ring.style.height = '56px';
+    ring.style.borderColor = 'var(--gold)';
+  });
+  el.addEventListener('mouseleave', () => {
+    ring.style.width = '36px';
+    ring.style.height = '36px';
+    ring.style.borderColor = 'rgba(201,168,106,0.5)';
+  });
+});
+
+/* ── SPOTLIGHT ON SERVICE CARDS ───────────────────────── */
+document.querySelectorAll('.spotlight-card').forEach(card => {
+  card.addEventListener('mousemove', (e) => {
+    const rect = card.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width) * 100;
+    const y = ((e.clientY - rect.top) / rect.height) * 100;
+    card.style.setProperty('--mouse-x', x + '%');
+    card.style.setProperty('--mouse-y', y + '%');
+  });
+});
+
+/* ── FAQ ACCORDION ─────────────────────────────────────── */
+document.querySelectorAll('.faq-item').forEach(item => {
+  const q = item.querySelector('.faq-q');
+  const a = item.querySelector('.faq-a');
+  q.addEventListener('click', () => {
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(other => {
+      other.classList.remove('open');
+      other.querySelector('.faq-a').style.maxHeight = '0';
+    });
+    if (!isOpen) {
+      item.classList.add('open');
+      a.style.maxHeight = a.scrollHeight + 'px';
+    }
+  });
+});
+
+/* ── NAV SCROLL HIDE ───────────────────────────────────── */
+let lastScroll = 0;
+const nav = document.querySelector('.nav');
+lenis.on('scroll', ({ scroll }) => {
+  if (scroll > lastScroll && scroll > 120) {
+    nav.style.transform = 'translateY(-100%)';
+    nav.style.transition = 'transform 0.4s ease';
+  } else {
+    nav.style.transform = 'translateY(0)';
+  }
+  lastScroll = scroll;
+});
+</script>
+
+</body>
+</html>
