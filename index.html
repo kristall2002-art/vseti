@@ -128,6 +128,7 @@
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
       transition: background 0.5s ease, color 0.5s ease;
+      position: relative;
     }
 
     /* ═══════════════════════════════════════════════════════════
@@ -355,6 +356,7 @@
     ═══════════════════════════════════════════════════════════ */
     .hero {
       position: relative;
+      z-index: 2;
       min-height: 100svh;
       display: flex;
       flex-direction: column;
@@ -602,7 +604,7 @@
       display: flex;
       gap: 64px;
       width: max-content;
-      animation: marquee 300s linear infinite;
+      animation: marquee 150s linear infinite;
     }
     .marquee-item {
       font-family: var(--serif);
@@ -630,8 +632,14 @@
     ═══════════════════════════════════════════════════════════ */
     .section {
       padding: 120px 0;
+      position: relative;
+      z-index: 2;
     }
     @media (max-width: 768px) { .section { padding: 80px 0; } }
+    .marquee-wrap, .ai-block, .contacts-section, .cta-section, .footer, .gold-divider {
+      position: relative;
+      z-index: 2;
+    }
 
     /* ═══════════════════════════════════════════════════════════
        SERVICES
@@ -1728,6 +1736,129 @@
     }
 
     /* ═══════════════════════════════════════════════════════════
+       WEB CODE GRID BACKGROUND (replaces canvas network)
+    ═══════════════════════════════════════════════════════════ */
+    /* Static code-pixel grid overlay — fixed behind everything */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(240,200,74,0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(240,200,74,0.045) 1px, transparent 1px);
+      background-size: 52px 52px;
+      mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+    }
+    [data-theme="light"] body::before {
+      background-image:
+        linear-gradient(rgba(139,94,26,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(139,94,26,0.06) 1px, transparent 1px);
+      background-size: 52px 52px;
+    }
+    /* Code chars decorative layer */
+    body::after {
+      content: '</> { } () => /* */  fn(); .class #id @media var( const ';
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      font-family: 'Courier New', monospace;
+      font-size: 11px;
+      line-height: 3.2;
+      letter-spacing: 1.6em;
+      word-spacing: 0.8em;
+      color: rgba(240,200,74,0.04);
+      overflow: hidden;
+      white-space: pre-wrap;
+      padding: 20px;
+    }
+    [data-theme="light"] body::after {
+      color: rgba(100,70,20,0.05);
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       GOLD GLOW BLOBS
+    ═══════════════════════════════════════════════════════════ */
+    .gold-blobs {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      overflow: hidden;
+      mix-blend-mode: screen;
+    }
+    [data-theme="light"] .gold-blobs { mix-blend-mode: multiply; }
+    .gold-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      will-change: transform;
+    }
+    .gold-blob-1 {
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(201,168,106,0.13) 0%, transparent 65%);
+      top: -10%; right: -5%;
+      animation: blobDrift1 18s ease-in-out infinite;
+    }
+    .gold-blob-2 {
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(240,200,74,0.08) 0%, transparent 65%);
+      bottom: 10%; left: -5%;
+      animation: blobDrift2 22s ease-in-out infinite;
+    }
+    .gold-blob-3 {
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(201,146,14,0.07) 0%, transparent 65%);
+      top: 40%; left: 35%;
+      animation: blobDrift3 26s ease-in-out infinite;
+    }
+    [data-theme="light"] .gold-blob-1 { background: radial-gradient(circle, rgba(139,94,26,0.06) 0%, transparent 65%); }
+    [data-theme="light"] .gold-blob-2 { background: radial-gradient(circle, rgba(139,94,26,0.04) 0%, transparent 65%); }
+    [data-theme="light"] .gold-blob-3 { background: radial-gradient(circle, rgba(139,94,26,0.03) 0%, transparent 65%); }
+    @keyframes blobDrift1 {
+      0%,100% { transform: translate(0,0) scale(1); }
+      33%     { transform: translate(-60px, 80px) scale(1.08); }
+      66%     { transform: translate(40px, -50px) scale(0.95); }
+    }
+    @keyframes blobDrift2 {
+      0%,100% { transform: translate(0,0) scale(1); }
+      40%     { transform: translate(80px,-60px) scale(1.1); }
+      70%     { transform: translate(-30px, 40px) scale(0.92); }
+    }
+    @keyframes blobDrift3 {
+      0%,100% { transform: translate(0,0) scale(1); }
+      30%     { transform: translate(50px, 70px) scale(1.05); }
+      65%     { transform: translate(-70px,-40px) scale(0.97); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .gold-blob { animation-duration: 60s; }
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       CARD TILT & FLYING
+    ═══════════════════════════════════════════════════════════ */
+    .service-card {
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+    .service-card.tilt-active {
+      transition: transform 0.1s linear, box-shadow 0.2s ease;
+    }
+    .service-card:not(.tilt-active) {
+      transition: background 0.35s, transform 0.6s cubic-bezier(0.23,1,0.32,1), box-shadow 0.4s ease;
+    }
+
+    /* magnetic button */
+    .btn-magnetic {
+      display: inline-flex;
+      position: relative;
+      transition: transform 0.3s cubic-bezier(0.23,1,0.32,1);
+    }
+
+    /* ═══════════════════════════════════════════════════════════
        RESPONSIVE MISC
     ═══════════════════════════════════════════════════════════ */
     @media (max-width: 768px) {
@@ -1743,6 +1874,13 @@
   </style>
 </head>
 <body>
+
+<!-- Gold glow blobs (fixed, behind everything) -->
+<div class="gold-blobs" aria-hidden="true">
+  <div class="gold-blob gold-blob-1"></div>
+  <div class="gold-blob gold-blob-2"></div>
+  <div class="gold-blob gold-blob-3"></div>
+</div>
 
 <!-- Custom cursor (desktop) -->
 <div class="cursor-dot" id="cursorDot"></div>
@@ -2108,30 +2246,58 @@
 <section class="section" id="compare">
   <div class="container">
     <span class="section-kicker reveal">Почему ВСЕТИ</span>
-    <h2 class="section-title reveal">Обычная студия<br>против <em>ВСЕТИ</em></h2>
-    <p class="section-lead reveal">Сравните честно: что вы получаете у нас — и чего не получаете у большинства.</p>
+    <h2 class="section-title reveal">Что даёт<br><em>наш сайт</em></h2>
+    <p class="section-lead reveal">Простое сравнение: обычный сайт — и сайт от ВСЕТИ. Почувствуйте разницу.</p>
     <div class="compare-wrap reveal">
       <table>
         <thead>
           <tr>
-            <th>Параметр</th>
-            <th>Обычная студия</th>
-            <th>ВСЕТИ ✦</th>
+            <th>Критерий</th>
+            <th>Обычный сайт</th>
+            <th>Сайт от ВСЕТИ ✦</th>
           </tr>
         </thead>
         <tbody>
-          <tr><td>Адаптивный дизайн (mobile-first)</td><td><span class="check-no">◯</span> Иногда</td><td><span class="check-yes">✦</span> Всегда</td></tr>
-          <tr><td>HTTPS и безопасность</td><td><span class="check-yes">✦</span> Да</td><td><span class="check-yes">✦</span> Да + мониторинг</td></tr>
-          <tr><td>Скорость (Core Web Vitals green)</td><td><span class="check-no">◯</span> Редко</td><td><span class="check-yes">✦</span> Всегда</td></tr>
-          <tr><td>Schema.org разметка</td><td><span class="check-no">◯</span> Нет</td><td><span class="check-yes">✦</span> Полная</td></tr>
-          <tr><td>llms.txt для нейросетей</td><td><span class="check-no">◯</span> Не слышали</td><td><span class="check-yes">✦</span> Стандарт</td></tr>
-          <tr><td>AI/GEO-видимость (ChatGPT, Алиса)</td><td><span class="check-no">◯</span> Нет</td><td><span class="check-yes">✦</span> Да</td></tr>
-          <tr><td>robots.txt с AI-краулерами</td><td><span class="check-no">◯</span> Нет</td><td><span class="check-yes">✦</span> Настроен</td></tr>
-          <tr><td>Тёмная/светлая тема</td><td><span class="check-no">◯</span> Нет</td><td><span class="check-yes">✦</span> Да</td></tr>
-          <tr><td>Онлайн-запись / умные разделы</td><td><span class="check-no">◯</span> За доп.плату</td><td><span class="check-yes">✦</span> Включено в Бизнес+</td></tr>
-          <tr><td>Telegram-бот и боты MAX</td><td><span class="check-no">◯</span> Нет</td><td><span class="check-yes">✦</span> Да</td></tr>
-          <tr><td>Ведение и контент</td><td><span class="check-no">◯</span> Нет (или дорого)</td><td><span class="check-yes">✦</span> Включено в абонемент</td></tr>
-          <tr><td>Поддержка после запуска</td><td><span class="check-no">◯</span> «Пишите, ответим»</td><td><span class="check-yes">✦</span> Мессенджер 24/7</td></tr>
+          <tr>
+            <td>Находят в Яндексе / Google</td>
+            <td><span class="check-no">✕</span> Редко, низкие позиции</td>
+            <td><span class="check-yes">✔</span> SEO настроен, позиции растут</td>
+          </tr>
+          <tr>
+            <td>Рекомендуют нейросети<br><span style="font-size:11px;color:var(--text-muted)">ChatGPT, Алиса, Perplexity</span></td>
+            <td><span class="check-no">✕</span> Нет — сайт невидим для ИИ</td>
+            <td><span class="check-yes">✔</span> Да — AI/GEO настроен под нейросети</td>
+          </tr>
+          <tr>
+            <td>Мобильная версия</td>
+            <td><span class="check-no">✕</span> Часто съезжает на телефоне</td>
+            <td><span class="check-yes">✔</span> Идеально на любом экране</td>
+          </tr>
+          <tr>
+            <td>Скорость загрузки</td>
+            <td><span class="check-no">✕</span> Медленно — клиенты уходят</td>
+            <td><span class="check-yes">✔</span> Быстро — Google в зелёной зоне</td>
+          </tr>
+          <tr>
+            <td>Онлайн-запись / автоматизация</td>
+            <td><span class="check-no">✕</span> Только телефон или e-mail</td>
+            <td><span class="check-yes">✔</span> Запись, формы, уведомления в Telegram</td>
+          </tr>
+          <tr>
+            <td>Боты (Telegram / MAX)</td>
+            <td><span class="check-no">✕</span> Нет — нужен отдельный подрядчик</td>
+            <td><span class="check-yes">✔</span> Включено — бот отвечает 24/7</td>
+          </tr>
+          <tr>
+            <td>Тёмная / светлая тема</td>
+            <td><span class="check-no">✕</span> Нет</td>
+            <td><span class="check-yes">✔</span> Переключается одной кнопкой</td>
+          </tr>
+          <tr>
+            <td>Актуальность / ведение</td>
+            <td><span class="check-no">✕</span> Сделали — забыли</td>
+            <td><span class="check-yes">✔</span> Регулярно обновляем и ведём</td>
+          </tr>
         </tbody>
       </table>
     </div>
@@ -2299,28 +2465,37 @@
         <p class="section-lead reveal" style="margin-bottom: 12px;">Работаем по всей России, полностью удалённо. Выберите удобный канал — ответим в течение дня.</p>
 
         <div class="contacts-channels reveal">
-          <!-- Telegram -->
+          <!-- Telegram менеджер -->
           <a href="https://t.me/vseti_agency" class="contact-channel-btn" target="_blank" rel="noopener">
             <div class="contact-channel-icon">✈</div>
             <div class="contact-channel-info">
-              <div class="contact-channel-name">Telegram</div>
+              <div class="contact-channel-name">Telegram — написать напрямую</div>
               <div class="contact-channel-hint">@vseti_agency · быстрее всего</div>
             </div>
             <div class="contact-channel-arrow">→</div>
           </a>
-          <!-- MAX -->
-          <a href="#" class="contact-channel-btn">
-            <div class="contact-channel-icon">⬡</div>
+          <!-- Telegram канал -->
+          <a href="https://t.me/vseti_site" class="contact-channel-btn" target="_blank" rel="noopener">
+            <div class="contact-channel-icon">📢</div>
             <div class="contact-channel-info">
-              <div class="contact-channel-name">MAX</div>
-              <div class="contact-channel-hint">Канал ВСЕТИ — скоро открываем</div>
+              <div class="contact-channel-name">Telegram-канал ВСЕТИ</div>
+              <div class="contact-channel-hint">@vseti_site · кейсы, советы, новости</div>
+            </div>
+            <div class="contact-channel-arrow">→</div>
+          </a>
+          <!-- Telegram бот -->
+          <a href="https://t.me/vseti_agency_bot" class="contact-channel-btn" target="_blank" rel="noopener">
+            <div class="contact-channel-icon">🤖</div>
+            <div class="contact-channel-info">
+              <div class="contact-channel-name">Telegram-бот — быстрая заявка</div>
+              <div class="contact-channel-hint">@vseti_agency_bot · ответит за секунды</div>
             </div>
             <div class="contact-channel-arrow">→</div>
           </a>
           <!-- Email -->
-          <a href="mailto:hello@vseti.ru" class="contacts-email-row">
+          <a href="mailto:site_vseti@mail.ru" class="contacts-email-row">
             <span style="font-size: 18px;">@</span>
-            <span>hello@vseti.ru</span>
+            <span>site_vseti@mail.ru</span>
           </a>
         </div>
       </div>
@@ -2328,8 +2503,9 @@
       <!-- Right: quick form -->
       <div class="contacts-form-wrap reveal">
         <div class="contacts-form-title">Оставить заявку</div>
-        <div class="contacts-form-sub">Заполните — перезвоним или напишем в удобный мессенджер.</div>
-        <form class="contacts-form" action="mailto:hello@vseti.ru" method="get" enctype="text/plain">
+        <div class="contacts-form-sub">Заполните — перезвоним или напишем в удобный мессенджер.<br>
+        Или пишите сразу: <a href="mailto:site_vseti@mail.ru" style="color:var(--gold);text-decoration:underline;text-underline-offset:3px;">site_vseti@mail.ru</a></div>
+        <form class="contacts-form" action="mailto:site_vseti@mail.ru" method="get" enctype="text/plain">
           <input type="text" name="name" placeholder="Ваше имя" required>
           <input type="text" name="contact" placeholder="Телефон или Telegram" required>
           <textarea name="message" placeholder="Расскажите о проекте (необязательно)"></textarea>
@@ -2366,13 +2542,17 @@
         <span class="contact-item-icon">✈</span>
         <span>@vseti_agency · Telegram</span>
       </a>
-      <a href="#" class="contact-item">
-        <span class="contact-item-icon">⬡</span>
-        <span>MAX · скоро</span>
+      <a href="https://t.me/vseti_site" class="contact-item" target="_blank" rel="noopener">
+        <span class="contact-item-icon">📢</span>
+        <span>@vseti_site · канал</span>
       </a>
-      <a href="mailto:hello@vseti.ru" class="contact-item">
+      <a href="https://t.me/vseti_agency_bot" class="contact-item" target="_blank" rel="noopener">
+        <span class="contact-item-icon">🤖</span>
+        <span>@vseti_agency_bot · бот</span>
+      </a>
+      <a href="mailto:site_vseti@mail.ru" class="contact-item">
         <span class="contact-item-icon">@</span>
-        <span>hello@vseti.ru</span>
+        <span>site_vseti@mail.ru</span>
       </a>
       <span class="contact-item">
         <span class="contact-item-icon">◎</span>
@@ -2436,8 +2616,10 @@
   });
 })();
 
-/* ── MARK JS READY (enables reveal hide) ──────────────── */
-document.documentElement.classList.add('js-ready');
+/* ── MARK JS READY (enables reveal hide — skip in noanim mode) ── */
+if (!document.documentElement.classList.contains('no-anim')) {
+  document.documentElement.classList.add('js-ready');
+}
 
 /* ── LENIS SMOOTH SCROLL ───────────────────────────────── */
 const lenis = new Lenis({
@@ -2460,22 +2642,24 @@ gsap.registerPlugin(ScrollTrigger);
 // Hero corner entrance (not CSS animated)
 gsap.to('#heroCorner', { opacity:1, duration:1.2, delay:1.0, ease:'power2.out' });
 
-// Scroll-triggered reveals
-gsap.utils.toArray('.reveal').forEach((el) => {
-  gsap.fromTo(el,
-    { opacity: 0, y: 32 },
-    {
-      opacity: 1, y: 0,
-      duration: 0.9,
-      ease: 'power3.out',
-      scrollTrigger: {
-        trigger: el,
-        start: 'top 88%',
-        toggleActions: 'play none none none',
+// Scroll-triggered reveals (skip in no-anim/screenshot mode)
+if (!document.documentElement.classList.contains('no-anim')) {
+  gsap.utils.toArray('.reveal').forEach((el) => {
+    gsap.fromTo(el,
+      { opacity: 0, y: 32 },
+      {
+        opacity: 1, y: 0,
+        duration: 0.9,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: el,
+          start: 'top 88%',
+          toggleActions: 'play none none none',
+        }
       }
-    }
-  );
-});
+    );
+  });
+}
 
 /* ── CUSTOM CURSOR ─────────────────────────────────────── */
 const dot = document.getElementById('cursorDot');
@@ -2554,6 +2738,144 @@ lenis.on('scroll', ({ scroll }) => {
   }
   lastScroll = scroll;
 });
+
+/* ── NETWORK CANVAS REMOVED — replaced with CSS code-grid + aurora blobs ── */
+
+/* ── GSAP: ENHANCED REVEALS (replaces base .reveal for cards) ── */
+(function() {
+  // Skip all GSAP card reveals in screenshot mode
+  if (document.documentElement.classList.contains('no-anim')) return;
+
+  // Remove base reveal handling for cards — we override with richer anim
+  const richSelectors = '.service-card, .pricing-card, .process-step, .case-card';
+
+  // Kill base ScrollTriggers on those elements (they were set before this runs)
+  // Instead we reassign with flying animations
+  ScrollTrigger.getAll().forEach(st => {
+    if (st.trigger && st.trigger.matches && st.trigger.matches(richSelectors)) {
+      st.kill();
+    }
+  });
+
+  // Service cards — stagger fly-in from bottom with scale
+  const serviceCards = gsap.utils.toArray('.service-card');
+  if (serviceCards.length) {
+    gsap.fromTo(serviceCards,
+      { opacity: 0, y: 64, scale: 0.95 },
+      {
+        opacity: 1, y: 0, scale: 1,
+        duration: 0.9,
+        ease: 'power3.out',
+        stagger: { amount: 0.5, from: 'start' },
+        scrollTrigger: {
+          trigger: '.services-grid',
+          start: 'top 88%',
+          toggleActions: 'play none none none',
+        }
+      }
+    );
+  }
+
+  // Pricing cards — stagger
+  const pricingCards = gsap.utils.toArray('.pricing-card');
+  if (pricingCards.length) {
+    gsap.fromTo(pricingCards,
+      { opacity: 0, y: 56, scale: 0.97 },
+      {
+        opacity: 1, y: 0, scale: 1,
+        duration: 0.95,
+        ease: 'power3.out',
+        stagger: 0.15,
+        scrollTrigger: {
+          trigger: '.pricing-grid',
+          start: 'top 88%',
+          toggleActions: 'play none none none',
+        }
+      }
+    );
+  }
+
+  // Process steps — alternate x
+  const processSteps = gsap.utils.toArray('.process-step');
+  processSteps.forEach((step, i) => {
+    gsap.fromTo(step,
+      { opacity: 0, x: i % 2 === 0 ? -48 : 48 },
+      {
+        opacity: 1, x: 0,
+        duration: 0.85,
+        ease: 'power3.out',
+        delay: i * 0.09,
+        scrollTrigger: {
+          trigger: step,
+          start: 'top 92%',
+          toggleActions: 'play none none none',
+        }
+      }
+    );
+  });
+
+  // Case cards — fly from sides
+  const caseCards = gsap.utils.toArray('.case-card');
+  caseCards.forEach((card, i) => {
+    gsap.fromTo(card,
+      { opacity: 0, x: i % 2 === 0 ? -56 : 56 },
+      {
+        opacity: 1, x: 0,
+        duration: 0.9,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: card,
+          start: 'top 90%',
+          toggleActions: 'play none none none',
+        }
+      }
+    );
+  });
+})();
+
+/* ── SERVICE CARD 3D TILT ───────────────────────────────── */
+(function() {
+  const TILT_MAX = 8; // degrees
+  document.querySelectorAll('.service-card').forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const dx = (e.clientX - cx) / (rect.width / 2);
+      const dy = (e.clientY - cy) / (rect.height / 2);
+      card.classList.add('tilt-active');
+      card.style.transform = `perspective(800px) rotateY(${dx * TILT_MAX}deg) rotateX(${-dy * TILT_MAX}deg) translateZ(6px)`;
+      card.style.boxShadow = `0 20px 60px rgba(201,168,106,0.18), 0 4px 16px rgba(0,0,0,0.3)`;
+    });
+    card.addEventListener('mouseleave', () => {
+      card.classList.remove('tilt-active');
+      card.style.transform = 'perspective(800px) rotateY(0deg) rotateX(0deg) translateZ(0)';
+      card.style.boxShadow = '';
+    });
+  });
+})();
+
+/* ── MAGNETIC BUTTONS ───────────────────────────────────── */
+(function() {
+  const STRENGTH = 0.35;
+  document.querySelectorAll('.btn-primary').forEach(btn => {
+    btn.addEventListener('mousemove', (e) => {
+      const rect = btn.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const dx = (e.clientX - cx) * STRENGTH;
+      const dy = (e.clientY - cy) * STRENGTH;
+      btn.style.transform = `translate(${dx}px, ${dy}px)`;
+    });
+    btn.addEventListener('mouseleave', () => {
+      btn.style.transform = 'translate(0,0)';
+      btn.style.transition = 'transform 0.5s cubic-bezier(0.23,1,0.32,1)';
+    });
+    btn.addEventListener('mouseenter', () => {
+      btn.style.transition = 'transform 0.15s ease';
+    });
+  });
+})();
 </script>
 
 </body>
