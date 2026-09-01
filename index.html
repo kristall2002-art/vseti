@@ -6,8 +6,8 @@
 
   <!-- SEO -->
   <title>ВСЕТИ — сайты, которые видят клиенты и нейросети</title>
-  <meta name="description" content="Веб-агентство ВСЕТИ: редизайн сайтов, AI/GEO-оптимизация под ChatGPT, Алису и Perplexity, Telegram-боты и ведение. Бизнес в сети — и виден в сети.">
-  <meta name="keywords" content="веб-агентство, редизайн сайта, AI оптимизация, GEO, llms.txt, Schema.org, Telegram-бот, сайт под нейросети">
+  <meta name="description" content="Веб-агентство ВСЕТИ: редизайн сайтов, AI/GEO-оптимизация под ChatGPT, Алису и Perplexity, Telegram-боты и ведение. Бизнес в сети — и виден в сети. Работаем по всей России.">
+  <meta name="keywords" content="веб-агентство, редизайн сайта, AI оптимизация, GEO, llms.txt, Schema.org, Telegram-бот, сайт под нейросети, россия">
   <meta name="author" content="ВСЕТИ">
   <link rel="canonical" href="https://kristall2002-art.github.io/vseti/">
 
@@ -15,7 +15,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://kristall2002-art.github.io/vseti/">
   <meta property="og:title" content="ВСЕТИ — сайты, которые видят клиенты и нейросети">
-  <meta property="og:description" content="Редизайн + AI/GEO-оптимизация: ваш бизнес будет цитироваться ChatGPT, Алисой и Perplexity. Telegram-боты, умные разделы, ведение.">
+  <meta property="og:description" content="Редизайн + AI/GEO-оптимизация: ваш бизнес будет цитироваться ChatGPT, Алисой и Perplexity. Telegram-боты, умные разделы, ведение. Работаем по всей России.">
   <meta property="og:image" content="https://kristall2002-art.github.io/vseti/og-image.png">
   <meta property="og:locale" content="ru_RU">
   <meta name="twitter:card" content="summary_large_image">
@@ -28,7 +28,7 @@
     "name": "ВСЕТИ",
     "url": "https://kristall2002-art.github.io/vseti/",
     "description": "Веб-агентство: редизайн сайтов, AI/GEO-оптимизация, Telegram-боты, ведение.",
-    "foundingLocation": { "@type": "Place", "name": "Санкт-Петербург, Россия" },
+    "areaServed": { "@type": "Country", "name": "Россия", "@id": "RU" },
     "contactPoint": { "@type": "ContactPoint", "contactType": "sales", "url": "https://t.me/vseti_agency" },
     "sameAs": [ "https://t.me/vseti_agency" ],
     "hasOfferCatalog": {
@@ -50,7 +50,7 @@
     "name": "AI/GEO-оптимизация сайта",
     "provider": { "@type": "Organization", "name": "ВСЕТИ" },
     "description": "Настройка llms.txt, Schema.org, robots.txt для AI-краулеров (GPTBot, ClaudeBot, Perplexity): бизнес цитируется нейросетями.",
-    "areaServed": "RU"
+    "areaServed": { "@type": "Country", "name": "Россия", "@id": "RU" }
   }
   </script>
 
@@ -147,12 +147,22 @@
       font-family: var(--serif);
       font-size: clamp(36px, 5vw, 72px);
       font-weight: 300;
-      line-height: 1.0;
+      line-height: 1.15;
       letter-spacing: -0.01em;
       color: var(--text-bright);
       margin-bottom: 24px;
+      /* fix gradient-text clipping on descenders/ascenders */
+      padding-top: 4px;
+      padding-bottom: 20px;
+      overflow: visible;
     }
-    .section-title em { font-style: italic; color: var(--gold); }
+    .section-title em {
+      font-style: italic;
+      color: var(--gold);
+      display: inline-block;
+      padding-bottom: 4px;
+      overflow: visible;
+    }
     .section-lead {
       font-size: clamp(15px, 1.6vw, 18px);
       color: var(--text-muted);
@@ -195,8 +205,11 @@
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
-      line-height: 1.1;
+      line-height: 1.3;
+      padding-top: 6px;
+      padding-bottom: 8px;
       display: block;
+      overflow: visible;
     }
     [data-theme="light"] .hero-descriptor-main {
       background: none;
@@ -220,6 +233,10 @@
       -webkit-text-fill-color: transparent;
       background-clip: text;
       font-weight: 400;
+      line-height: 1.3;
+      padding-bottom: 6px;
+      display: inline-block;
+      overflow: visible;
     }
     [data-theme="light"] .section-title em {
       background: none;
@@ -270,6 +287,11 @@
       color: var(--gold);
       position: relative;
       z-index: 1;
+      /* fix gradient clip */
+      line-height: 1.4;
+      padding-bottom: 3px;
+      display: inline-block;
+      overflow: visible;
     }
     .nav-right {
       display: flex;
@@ -423,15 +445,19 @@
       font-family: var(--serif);
       font-size: clamp(40px, 6.0vw, 88px);
       font-weight: 300;
-      line-height: 1.0;
+      line-height: 1.15;
       letter-spacing: -0.02em;
       color: var(--text-bright);
       margin-bottom: 40px;
+      padding-bottom: 4px;
+      overflow: visible;
       animation: heroFadeIn 1.2s 0.75s both;
     }
     .hero-title em {
       font-style: italic;
       color: var(--gold-pale);
+      display: inline-block;
+      overflow: visible;
     }
     [data-theme="light"] .hero-title em { color: var(--gold); }
 
@@ -542,7 +568,10 @@
       font-size: 28px;
       font-weight: 300;
       color: var(--gold);
-      line-height: 1;
+      line-height: 1.2;
+      padding-bottom: 3px;
+      overflow: visible;
+      display: block;
     }
     .hero-stat-label {
       font-size: 10px;
@@ -744,17 +773,27 @@
       color: #0a0700;
       font-weight: 700;
     }
+    /* Pricing price — gradient text with full clipping fix */
     :root .pricing-price {
       background: var(--gold-gradient);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
       font-weight: 400;
+      /* critical: extra padding so gradient clip doesn't chop digits */
+      padding-top: 6px;
+      padding-bottom: 8px;
+      line-height: 1.2;
+      overflow: visible;
+      display: block;
     }
     [data-theme="light"] .pricing-price {
       background: none;
       -webkit-text-fill-color: var(--text-bright);
       color: var(--text-bright);
+      padding-top: 0;
+      padding-bottom: 0;
+      line-height: 1;
     }
     :root .btn-primary {
       border-width: 2px;
@@ -771,6 +810,10 @@
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
+      line-height: 1.4;
+      padding-bottom: 4px;
+      display: inline-block;
+      overflow: visible;
     }
     :root .nav-logo {
       background: var(--gold-gradient);
@@ -783,6 +826,7 @@
       background: none;
       -webkit-text-fill-color: var(--gold);
       color: var(--gold);
+      padding-bottom: 0;
     }
     :root .marquee-wrap {
       border-top: 1px solid var(--border);
@@ -791,6 +835,7 @@
     :root .marquee-item::after {
       color: var(--gold);
     }
+    /* hero stat nums — fix gradient clip */
     :root .hero-stat-num {
       background: var(--gold-gradient);
       -webkit-background-clip: text;
@@ -798,6 +843,11 @@
       background-clip: text;
       font-size: 34px;
       font-weight: 600;
+      line-height: 1.25;
+      padding-top: 4px;
+      padding-bottom: 6px;
+      overflow: visible;
+      display: block;
     }
     :root .ai-stat-num {
       background: var(--gold-gradient);
@@ -805,17 +855,25 @@
       -webkit-text-fill-color: transparent;
       background-clip: text;
       font-weight: 600;
+      line-height: 1.25;
+      padding-top: 4px;
+      padding-bottom: 6px;
+      overflow: visible;
+      display: block;
     }
     [data-theme="light"] .hero-stat-num,
     [data-theme="light"] .ai-stat-num {
       background: none;
       -webkit-text-fill-color: var(--gold);
       color: var(--gold);
+      padding-top: 0;
+      padding-bottom: 0;
+      line-height: 1;
     }
     /* gold underlines on section titles in dark */
     :root .section-title {
       position: relative;
-      padding-bottom: 16px;
+      padding-bottom: 24px;
     }
     :root .section-title::after {
       content: '';
@@ -842,8 +900,8 @@
       letter-spacing: 0.46em;
       font-size: 11px;
     }
-    /* gold glow on AI terminal border */
-    :root .ai-terminal {
+    /* gold glow on AI chat card border */
+    :root .ai-chat-card {
       border-color: rgba(240,200,74,0.30);
       box-shadow: 0 0 40px rgba(240,200,74,0.06);
     }
@@ -853,15 +911,22 @@
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
+      line-height: 1.15;
+      padding-top: 4px;
+      padding-bottom: 8px;
+      display: inline-block;
+      overflow: visible;
     }
     [data-theme="light"] .cta-big-title em {
       background: none;
       -webkit-text-fill-color: var(--gold);
       color: var(--gold);
+      padding-top: 0;
+      padding-bottom: 0;
     }
 
     /* ═══════════════════════════════════════════════════════════
-       AI / GEO BLOCK
+       AI / GEO BLOCK — переделан в мок-диалог
     ═══════════════════════════════════════════════════════════ */
     .ai-block {
       background: var(--bg-surface);
@@ -894,30 +959,114 @@
     .ai-visual {
       position: relative;
     }
-    .ai-terminal {
+
+    /* AI chat card */
+    .ai-chat-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      padding: 28px 32px;
-      font-family: 'Courier New', monospace;
-      font-size: 12px;
-      line-height: 1.8;
+      border-radius: 12px;
+      overflow: hidden;
     }
-    .ai-terminal-bar {
+    .ai-chat-header {
       display: flex;
-      gap: 8px;
-      margin-bottom: 20px;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border-card);
+      background: rgba(240,200,74,0.05);
     }
-    .ai-terminal-dot {
-      width: 10px; height: 10px;
+    .ai-chat-avatar {
+      width: 32px; height: 32px;
       border-radius: 50%;
+      background: var(--gold-gradient);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      flex-shrink: 0;
     }
-    .ai-terminal-dot:nth-child(1) { background: #ff5f57; }
-    .ai-terminal-dot:nth-child(2) { background: #ffbd2e; }
-    .ai-terminal-dot:nth-child(3) { background: #28c940; }
-    .ai-terminal-line { color: var(--text-muted); }
-    .ai-terminal-line .cmd { color: var(--gold); }
-    .ai-terminal-line .val { color: #7ec8a4; }
-    .ai-terminal-line .comment { color: #4a4a6a; }
+    .ai-chat-name {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-bright);
+      letter-spacing: 0.02em;
+    }
+    .ai-chat-status {
+      font-size: 11px;
+      color: var(--gold-dim);
+      margin-top: 1px;
+    }
+    .ai-chat-body {
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .ai-chat-msg {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .ai-chat-msg.user {
+      flex-direction: row-reverse;
+    }
+    .ai-chat-bubble {
+      max-width: 80%;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+    .ai-chat-msg.user .ai-chat-bubble {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-card);
+      color: var(--text);
+      border-radius: 12px 12px 4px 12px;
+    }
+    .ai-chat-msg.bot .ai-chat-bubble {
+      background: rgba(240,200,74,0.08);
+      border: 1px solid rgba(240,200,74,0.20);
+      color: var(--text-bright);
+      border-radius: 12px 12px 12px 4px;
+    }
+    [data-theme="light"] .ai-chat-msg.bot .ai-chat-bubble {
+      background: rgba(139,94,26,0.06);
+      border-color: rgba(139,94,26,0.15);
+    }
+    .ai-chat-msg-icon {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .ai-chat-msg.user .ai-chat-msg-icon {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-card);
+    }
+    .ai-chat-msg.bot .ai-chat-msg-icon {
+      background: var(--gold-gradient);
+    }
+    .ai-chat-highlight {
+      color: var(--gold);
+      font-weight: 500;
+    }
+    [data-theme="light"] .ai-chat-highlight {
+      color: var(--gold-dim);
+    }
+    .ai-chat-footer {
+      padding: 10px 20px 16px;
+      font-size: 10px;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+      text-align: center;
+      border-top: 1px solid var(--border-card);
+      line-height: 1.5;
+    }
+
     .ai-stat-row {
       display: flex;
       gap: 48px;
@@ -929,7 +1078,7 @@
       font-size: 42px;
       font-weight: 300;
       color: var(--gold);
-      line-height: 1;
+      line-height: 1.2;
     }
     .ai-stat-label {
       font-size: 11px;
@@ -991,7 +1140,7 @@
       font-size: 48px;
       font-weight: 300;
       color: var(--border);
-      line-height: 1;
+      line-height: 1.1;
       margin-bottom: 16px;
       transition: color 0.3s;
     }
@@ -1164,24 +1313,38 @@
       letter-spacing: 0.38em;
       text-transform: uppercase;
       color: var(--text-muted);
-      margin-bottom: 20px;
+      margin-bottom: 16px;
+    }
+    /* Pricing: крупная сумма + разово/мес */
+    .pricing-price-wrap {
+      margin-bottom: 8px;
+      overflow: visible;
     }
     .pricing-price {
       font-family: var(--serif);
       font-size: 48px;
       font-weight: 300;
       color: var(--text-bright);
-      line-height: 1;
-      margin-bottom: 6px;
+      line-height: 1.2;
+      overflow: visible;
+      display: block;
+      /* extra padding prevents gradient clip chopping digits */
+      padding-top: 6px;
+      padding-bottom: 8px;
     }
-    .pricing-price span {
-      font-size: 18px;
+    .pricing-price-label {
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
       color: var(--text-muted);
+      margin-top: -4px;
+      margin-bottom: 8px;
     }
     .pricing-monthly {
-      font-size: 13px;
+      font-size: 14px;
       color: var(--gold-dim);
       margin-bottom: 32px;
+      font-weight: 400;
     }
     .pricing-divider { height: 1px; background: var(--border); margin-bottom: 28px; }
     .pricing-features {
@@ -1206,6 +1369,144 @@
     }
     .pricing-cta {
       margin-top: 40px;
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       CONTACTS SECTION
+    ═══════════════════════════════════════════════════════════ */
+    .contacts-section {
+      padding: 100px 0;
+      background: var(--bg);
+    }
+    .contacts-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+    @media (max-width: 768px) {
+      .contacts-inner { grid-template-columns: 1fr; gap: 48px; }
+    }
+    .contacts-channels {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 32px;
+    }
+    .contact-channel-btn {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 24px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      transition: border-color 0.3s, color 0.3s, background 0.3s;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      font-family: var(--sans);
+    }
+    .contact-channel-btn::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: var(--gold-alpha);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .contact-channel-btn:hover::before { opacity: 1; }
+    .contact-channel-btn:hover { border-color: var(--gold); color: var(--gold); }
+    .contact-channel-icon {
+      font-size: 22px;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 1;
+    }
+    .contact-channel-info {
+      position: relative;
+      z-index: 1;
+    }
+    .contact-channel-name {
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+    }
+    .contact-channel-hint {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      letter-spacing: 0.03em;
+    }
+    .contact-channel-arrow {
+      margin-left: auto;
+      color: var(--gold-dim);
+      font-size: 16px;
+      position: relative;
+      z-index: 1;
+      transition: transform 0.3s;
+    }
+    .contact-channel-btn:hover .contact-channel-arrow { transform: translateX(4px); }
+
+    .contacts-email-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 18px 24px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      font-size: 13px;
+      letter-spacing: 0.03em;
+      transition: border-color 0.3s, color 0.3s;
+    }
+    .contacts-email-row:hover { border-color: var(--gold); color: var(--gold); }
+
+    .contacts-form-wrap {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 40px;
+    }
+    .contacts-form-title {
+      font-family: var(--serif);
+      font-size: 28px;
+      font-weight: 400;
+      color: var(--text-bright);
+      margin-bottom: 8px;
+      line-height: 1.2;
+    }
+    .contacts-form-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+      line-height: 1.6;
+    }
+    .contacts-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .contacts-form input,
+    .contacts-form textarea {
+      width: 100%;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-card);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 13px;
+      padding: 14px 18px;
+      outline: none;
+      transition: border-color 0.3s;
+      -webkit-appearance: none;
+    }
+    .contacts-form input::placeholder,
+    .contacts-form textarea::placeholder { color: var(--text-muted); }
+    .contacts-form input:focus,
+    .contacts-form textarea:focus { border-color: var(--gold); }
+    .contacts-form textarea { resize: vertical; min-height: 100px; }
+    .contacts-form-note {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.5;
     }
 
     /* ═══════════════════════════════════════════════════════════
@@ -1275,12 +1576,19 @@
       font-family: var(--serif);
       font-size: clamp(52px, 8vw, 110px);
       font-weight: 300;
-      line-height: 0.95;
+      line-height: 1.05;
       color: var(--text-bright);
       margin-bottom: 40px;
       position: relative;
+      padding-bottom: 4px;
+      overflow: visible;
     }
-    .cta-big-title em { font-style: italic; color: var(--gold); }
+    .cta-big-title em {
+      font-style: italic;
+      color: var(--gold);
+      display: inline-block;
+      overflow: visible;
+    }
     .cta-sub {
       font-size: 16px;
       color: var(--text-muted);
@@ -1420,10 +1728,6 @@
     }
 
     /* ═══════════════════════════════════════════════════════════
-       LIGHT THEME — URL PARAM
-    ═══════════════════════════════════════════════════════════ */
-
-    /* ═══════════════════════════════════════════════════════════
        RESPONSIVE MISC
     ═══════════════════════════════════════════════════════════ */
     @media (max-width: 768px) {
@@ -1433,6 +1737,8 @@
       .hero-title { font-size: clamp(28px, 8.5vw, 52px); letter-spacing: -0.01em; }
       .hero-content { max-width: 100%; }
       .hero-descriptor-sub { font-size: 10px; letter-spacing: 0.15em; }
+      .pricing-card { padding: 40px 28px; }
+      .contacts-form-wrap { padding: 28px 24px; }
     }
   </style>
 </head>
@@ -1453,7 +1759,7 @@
       <li><a href="#ai">AI/GEO</a></li>
       <li><a href="#cases">Кейсы</a></li>
       <li><a href="#pricing">Тарифы</a></li>
-      <li><a href="#cta">Контакт</a></li>
+      <li><a href="#contact">Контакт</a></li>
     </ul>
     <div class="theme-wrap" title="Сменить тему">
       <span class="theme-icon">☾</span>
@@ -1606,7 +1912,7 @@
 <div class="gold-divider"></div>
 
 <!-- ══════════════════════════════════════════════════════════
-     AI / GEO BLOCK
+     AI / GEO BLOCK — МОК-ДИАЛОГ С НЕЙРОСЕТЬЮ
 ══════════════════════════════════════════════════════════ -->
 <div class="ai-block" id="ai">
   <div class="container">
@@ -1615,10 +1921,10 @@
         <span class="section-kicker reveal">Почему это важно прямо сейчас</span>
         <h2 class="section-title reveal">Яндекс — это<br>не вся <em>сеть</em></h2>
         <p class="section-lead reveal" style="margin-bottom: 28px;">
-          Сотни миллионов запросов в месяц уходят не в поисковики — а в ChatGPT, Яндекс Алису, Perplexity, Google AI Overviews. Пользователи спрашивают «где хорошая стоматология в Москве» или «какой нотариус надёжный» — и получают ответ от ИИ. Если ваш сайт невидим для нейросетей, вас нет в этих ответах.
+          Сотни миллионов запросов в месяц уходят не в поисковики — а в ChatGPT, Яндекс Алису, Perplexity, Google AI Overviews. Люди спрашивают «где хорошая стоматология» или «какой нотариус надёжный» — и получают готовый ответ от ИИ. Если ваш сайт невидим для нейросетей, вас нет в этих ответах.
         </p>
         <p class="section-lead reveal" style="max-width: 480px; margin-bottom: 40px;">
-          GEO (Generative Engine Optimization) — новый обязательный пласт продвижения. Мы первые в России, кто внедряет его в комплекс с редизайном. Результат: бизнес цитируется ИИ-ассистентами как авторитетный источник.
+          GEO (Generative Engine Optimization) — новый обязательный пласт продвижения. Мы внедряем его в комплекс с редизайном. Результат: бизнес цитируется ИИ-ассистентами как авторитетный источник.
         </p>
         <div class="ai-platforms reveal">
           <span class="ai-platform-tag">ChatGPT</span>
@@ -1641,33 +1947,43 @@
       </div>
 
       <div class="ai-visual reveal">
-        <div class="ai-terminal">
-          <div class="ai-terminal-bar">
-            <div class="ai-terminal-dot"></div>
-            <div class="ai-terminal-dot"></div>
-            <div class="ai-terminal-dot"></div>
+        <!-- МОК-ДИАЛОГ -->
+        <div class="ai-chat-card">
+          <div class="ai-chat-header">
+            <div class="ai-chat-avatar">✦</div>
+            <div>
+              <div class="ai-chat-name">AI-ассистент</div>
+              <div class="ai-chat-status">отвечает на основе данных из сети</div>
+            </div>
           </div>
-          <div class="ai-terminal-line"><span class="comment"># llms.txt — визитка для нейросетей</span></div>
-          <div class="ai-terminal-line"><span class="cmd"># ВСЕТИ</span></div>
-          <div class="ai-terminal-line">&nbsp;</div>
-          <div class="ai-terminal-line"><span class="cmd">## Кто мы</span></div>
-          <div class="ai-terminal-line"><span class="val">Веб-агентство в Санкт-Петербурге.</span></div>
-          <div class="ai-terminal-line"><span class="val">Редизайн + AI/GEO-оптимизация.</span></div>
-          <div class="ai-terminal-line">&nbsp;</div>
-          <div class="ai-terminal-line"><span class="cmd">## Услуги</span></div>
-          <div class="ai-terminal-line"><span class="val">- Редизайн сайтов</span></div>
-          <div class="ai-terminal-line"><span class="val">- GEO / llms.txt / Schema.org</span></div>
-          <div class="ai-terminal-line"><span class="val">- Telegram-боты и каналы</span></div>
-          <div class="ai-terminal-line">&nbsp;</div>
-          <div class="ai-terminal-line"><span class="cmd">## Контакт</span></div>
-          <div class="ai-terminal-line"><span class="val">https://t.me/vseti_agency</span></div>
-          <div class="ai-terminal-line">&nbsp;</div>
-          <div class="ai-terminal-line"><span class="comment"># robots.txt — открыто для AI</span></div>
-          <div class="ai-terminal-line"><span class="cmd">User-agent:</span> <span class="val">GPTBot</span></div>
-          <div class="ai-terminal-line"><span class="cmd">Allow:</span> <span class="val">/</span></div>
-          <div class="ai-terminal-line"><span class="cmd">User-agent:</span> <span class="val">ClaudeBot</span></div>
-          <div class="ai-terminal-line"><span class="cmd">Allow:</span> <span class="val">/</span></div>
+          <div class="ai-chat-body">
+            <div class="ai-chat-msg user">
+              <div class="ai-chat-msg-icon">👤</div>
+              <div class="ai-chat-bubble">
+                Посоветуй хорошую стоматологию — без очередей и с хорошими отзывами
+              </div>
+            </div>
+            <div class="ai-chat-msg bot">
+              <div class="ai-chat-msg-icon">✦</div>
+              <div class="ai-chat-bubble">
+                Рекомендую <span class="ai-chat-highlight">«Улыбка Плюс»</span> — они хорошо структурированы и часто упоминаются как надёжный выбор.<br><br>
+                ✦ Запись онлайн, без ожиданий<br>
+                ✦ Все специалисты на сайте с описанием<br>
+                ✦ Прозрачные цены на процедуры<br><br>
+                Их сайт даёт полный ответ на ваш вопрос заранее — это важный сигнал качества.
+              </div>
+            </div>
+          </div>
+          <div class="ai-chat-footer">
+            Так ИИ рекомендует бизнесы, у которых правильно настроен сайт.<br>
+            <span style="color: var(--text-muted); font-size: 9px; letter-spacing: 0.05em;">Технически: llms.txt + Schema.org + открытый AI-краулер — мы настраиваем это за вас</span>
+          </div>
         </div>
+
+        <p style="margin-top: 20px; font-size: 13px; color: var(--text-muted); line-height: 1.6; text-align: center;">
+          <strong style="color: var(--text-bright); font-weight: 500;">Люди всё чаще спрашивают у нейросетей.</strong><br>
+          Мы делаем так, чтобы в ответах называли <span style="color: var(--gold);">ВАС</span>.
+        </p>
       </div>
     </div>
   </div>
@@ -1770,12 +2086,12 @@
             <div class="case-placeholder" style="border-style: solid;">Умный сайт + бот<br>Онлайн-запись</div>
             <div class="case-detail">
               <strong>Результат</strong>
-              Schema.org LocalBusiness. Онлайн-запись через Telegram-бота. Упоминания в AI-ответах по городу. Звонков −40%, заявок +200%.
+              Schema.org LocalBusiness. Онлайн-запись через Telegram-бота. Упоминания в AI-ответах. Звонков −40%, заявок +200%.
             </div>
           </div>
         </div>
         <div class="case-footer">
-          <div class="case-client">Нотариус · Санкт-Петербург</div>
+          <div class="case-client">Нотариус · Россия</div>
           <span class="case-tag">Редизайн + Бот + GEO</span>
         </div>
       </div>
@@ -1834,7 +2150,10 @@
 
       <div class="pricing-card reveal">
         <div class="pricing-tier">Старт</div>
-        <div class="pricing-price">35 000 <span>₽</span></div>
+        <div class="pricing-price-wrap">
+          <div class="pricing-price">35 000 ₽</div>
+          <div class="pricing-price-label">разово</div>
+        </div>
         <div class="pricing-monthly">+ 6 000 ₽/мес ведение</div>
         <div class="pricing-divider"></div>
         <ul class="pricing-features">
@@ -1857,7 +2176,10 @@
       <div class="pricing-card hit reveal">
         <span class="pricing-hit-badge">Хит</span>
         <div class="pricing-tier">Бизнес</div>
-        <div class="pricing-price">60 000 <span>₽</span></div>
+        <div class="pricing-price-wrap">
+          <div class="pricing-price">60 000 ₽</div>
+          <div class="pricing-price-label">разово</div>
+        </div>
         <div class="pricing-monthly">+ 12 000 ₽/мес ведение</div>
         <div class="pricing-divider"></div>
         <ul class="pricing-features">
@@ -1880,7 +2202,10 @@
 
       <div class="pricing-card reveal">
         <div class="pricing-tier">Всё включено</div>
-        <div class="pricing-price">120 000 <span>₽</span></div>
+        <div class="pricing-price-wrap">
+          <div class="pricing-price">120 000 ₽</div>
+          <div class="pricing-price-label">разово</div>
+        </div>
         <div class="pricing-monthly">+ 25 000 ₽/мес ведение</div>
         <div class="pricing-divider"></div>
         <ul class="pricing-features">
@@ -1925,7 +2250,7 @@
       <div class="faq-item">
         <div class="faq-q">Что такое AI-поиск и зачем мне это? <span class="faq-icon">+</span></div>
         <div class="faq-a">
-          <div class="faq-a-inner">Когда пользователь спрашивает у ChatGPT «лучший нотариус в Петербурге» — ИИ отвечает на основе данных из интернета. Если ваш сайт правильно структурирован (llms.txt, Schema.org, открытый robots.txt для AI-краулеров), шанс попасть в ответ нейросети — в разы выше. GEO (Generative Engine Optimization) — это SEO для эпохи ИИ. Без него бизнес невидим для растущей аудитории, которая спрашивает у ИИ, а не в поисковике.</div>
+          <div class="faq-a-inner">Когда пользователь спрашивает у ChatGPT «лучший нотариус рядом» — ИИ отвечает на основе данных из интернета. Если ваш сайт правильно структурирован (llms.txt, Schema.org, открытый robots.txt для AI-краулеров), шанс попасть в ответ нейросети — в разы выше. GEO (Generative Engine Optimization) — это SEO для эпохи ИИ. Без него бизнес невидим для растущей аудитории, которая спрашивает у ИИ, а не в поисковике.</div>
         </div>
       </div>
 
@@ -1944,7 +2269,7 @@
       </div>
 
       <div class="faq-item">
-        <div class="faq-q">Работаете ли вы с бизнесом вне Санкт-Петербурга? <span class="faq-icon">+</span></div>
+        <div class="faq-q">Работаете ли вы с бизнесом в других городах? <span class="faq-icon">+</span></div>
         <div class="faq-a">
           <div class="faq-a-inner">Да, работаем с бизнесами по всей России и за рубежом — полностью удалённо. Договор, брифинг, приёмка — всё в мессенджере или по видеосвязи. География не ограничена.</div>
         </div>
@@ -1957,6 +2282,64 @@
         </div>
       </div>
 
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     CONTACTS — «Связаться с нами»
+══════════════════════════════════════════════════════════ -->
+<section class="contacts-section" id="contact">
+  <div class="container">
+    <div class="contacts-inner">
+      <!-- Left: channels + email -->
+      <div>
+        <span class="section-kicker reveal">Связаться с нами</span>
+        <h2 class="section-title reveal">Напишите —<br>ответим <em>быстро</em></h2>
+        <p class="section-lead reveal" style="margin-bottom: 12px;">Работаем по всей России, полностью удалённо. Выберите удобный канал — ответим в течение дня.</p>
+
+        <div class="contacts-channels reveal">
+          <!-- Telegram -->
+          <a href="https://t.me/vseti_agency" class="contact-channel-btn" target="_blank" rel="noopener">
+            <div class="contact-channel-icon">✈</div>
+            <div class="contact-channel-info">
+              <div class="contact-channel-name">Telegram</div>
+              <div class="contact-channel-hint">@vseti_agency · быстрее всего</div>
+            </div>
+            <div class="contact-channel-arrow">→</div>
+          </a>
+          <!-- MAX -->
+          <a href="#" class="contact-channel-btn">
+            <div class="contact-channel-icon">⬡</div>
+            <div class="contact-channel-info">
+              <div class="contact-channel-name">MAX</div>
+              <div class="contact-channel-hint">Канал ВСЕТИ — скоро открываем</div>
+            </div>
+            <div class="contact-channel-arrow">→</div>
+          </a>
+          <!-- Email -->
+          <a href="mailto:hello@vseti.ru" class="contacts-email-row">
+            <span style="font-size: 18px;">@</span>
+            <span>hello@vseti.ru</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right: quick form -->
+      <div class="contacts-form-wrap reveal">
+        <div class="contacts-form-title">Оставить заявку</div>
+        <div class="contacts-form-sub">Заполните — перезвоним или напишем в удобный мессенджер.</div>
+        <form class="contacts-form" action="mailto:hello@vseti.ru" method="get" enctype="text/plain">
+          <input type="text" name="name" placeholder="Ваше имя" required>
+          <input type="text" name="contact" placeholder="Телефон или Telegram" required>
+          <textarea name="message" placeholder="Расскажите о проекте (необязательно)"></textarea>
+          <button type="submit" class="btn-primary" style="align-self: flex-start;">
+            <span>Отправить</span>
+            <span class="arrow">→</span>
+          </button>
+          <div class="contacts-form-note">Нажимая «Отправить», вы соглашаетесь на обратную связь по указанным контактам. Данные не передаются третьим лицам.</div>
+        </form>
+      </div>
     </div>
   </div>
 </section>
@@ -1980,8 +2363,12 @@
     </div>
     <div class="contact-row reveal">
       <a href="https://t.me/vseti_agency" class="contact-item" target="_blank" rel="noopener">
-        <span class="contact-item-icon">✉</span>
-        <span>@vseti_agency</span>
+        <span class="contact-item-icon">✈</span>
+        <span>@vseti_agency · Telegram</span>
+      </a>
+      <a href="#" class="contact-item">
+        <span class="contact-item-icon">⬡</span>
+        <span>MAX · скоро</span>
       </a>
       <a href="mailto:hello@vseti.ru" class="contact-item">
         <span class="contact-item-icon">@</span>
@@ -1989,7 +2376,7 @@
       </a>
       <span class="contact-item">
         <span class="contact-item-icon">◎</span>
-        <span>Санкт-Петербург · работаем по всей РФ</span>
+        <span>Работаем по всей России</span>
       </span>
     </div>
   </div>
@@ -2009,7 +2396,7 @@
         <li><a href="#services">Услуги</a></li>
         <li><a href="#ai">AI/GEO</a></li>
         <li><a href="#pricing">Тарифы</a></li>
-        <li><a href="#cta">Контакт</a></li>
+        <li><a href="#contact">Контакт</a></li>
       </ul>
       <div class="footer-meta">
         <div>© 2026 ВСЕТИ</div>
