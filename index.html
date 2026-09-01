@@ -573,14 +573,14 @@
       display: flex;
       gap: 64px;
       width: max-content;
-      animation: marquee 30s linear infinite;
+      animation: marquee 300s linear infinite;
     }
     .marquee-item {
       font-family: var(--serif);
-      font-size: 13px;
-      font-style: italic;
+      font-size: 22px;
+      font-style: normal;
       color: var(--text-muted);
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       white-space: nowrap;
       display: flex;
       align-items: center;
@@ -588,7 +588,7 @@
     }
     .marquee-item::after {
       content: '✦';
-      font-size: 8px;
+      font-size: 13px;
       color: var(--gold-dim);
     }
     @keyframes marquee {
