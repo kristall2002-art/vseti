@@ -10,6 +10,8 @@
   <meta name="keywords" content="веб-агентство, редизайн сайта, AI оптимизация, GEO, llms.txt, Schema.org, Telegram-бот, сайт под нейросети, россия">
   <meta name="author" content="ВСЕТИ">
   <link rel="canonical" href="https://kristall2002-art.github.io/vseti/">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
@@ -291,9 +293,22 @@
       /* fix gradient clip */
       line-height: 1.4;
       padding-bottom: 3px;
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
       overflow: visible;
     }
+    .nav-logo-img {
+      width: 36px; height: 36px; border-radius: 50%;
+      margin-right: 11px; vertical-align: middle;
+      box-shadow: 0 2px 10px rgba(0,0,0,.45);
+    }
+    .hero-logo {
+      width: 110px; height: 110px; border-radius: 50%;
+      display: block; margin: 0 0 18px;
+      box-shadow: 0 12px 34px rgba(0,0,0,.5);
+      animation: heroFadeIn 1s 0.35s both;
+    }
+    @media (max-width: 640px) { .hero-logo { width: 104px; height: 104px; margin-bottom: 20px; } }
     .nav-right {
       display: flex;
       align-items: center;
@@ -1890,7 +1905,7 @@
      NAV
 ══════════════════════════════════════════════════════════ -->
 <nav class="nav">
-  <a href="#" class="nav-logo">ВСЕТИ</a>
+  <a href="#" class="nav-logo"><img class="nav-logo-img" src="logo.png" alt="в сети">ВСЕТИ</a>
   <div class="nav-right">
     <ul class="nav-links">
       <li><a href="#services">Услуги</a></li>
@@ -1919,6 +1934,7 @@
   <div class="hero-corner" id="heroCorner"></div>
 
   <div class="hero-content">
+    <img class="hero-logo" src="logo.png" alt="в сети — веб-агентство">
     <div class="hero-descriptor" id="heroDescriptor">
       <span class="hero-descriptor-main">веб-агентство</span>
       <span class="hero-descriptor-sub">умные сайты · автоматизация · боты</span>
