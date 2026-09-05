@@ -118,8 +118,43 @@
     }
 
     /* ═══════════════════════════════════════════════════════════
-       BODY
+       COSMIC BACKGROUND SCENE (перенесено из vseti-lab-depth)
+       Фиксированная подложка на всю страницу + параллакс-слои.
+       Показывается только в тёмной теме — в светлой остаётся
+       штатный фон (--bg) и золотые блобы, т.к. бирюзовый космос
+       не сочетается со светлой палитрой.
     ═══════════════════════════════════════════════════════════ */
+    .scene {
+      position: fixed; inset: 0; z-index: -1;
+      overflow: hidden; pointer-events: none;
+      background: linear-gradient(180deg,#123a35,#081f1c);
+      opacity: 1; visibility: visible;
+      transition: opacity .5s ease;
+    }
+    [data-theme="light"] .scene { opacity: 0; visibility: hidden; }
+    .layer {
+      position: absolute; inset: -14%;
+      background-position: center; background-size: cover; background-repeat: no-repeat;
+      will-change: transform; transform: translate3d(0,0,0);
+    }
+    .l-base { background-image: url(assets/bg-base.jpg); }
+    .l-far  { background-image: url(assets/l-far.webp);  opacity: .7; }
+    .l-net  { background-image: url(assets/l-net.webp);  opacity: .5; }
+    .l-mid  { background-image: url(assets/l-mid.webp);  opacity: .42; }
+    .l-near { background-image: url(assets/l-near.webp); opacity: .3; }
+    .scene .veil {
+      position: absolute; inset: 0;
+      background: radial-gradient(120% 80% at 50% 0%, rgba(27,82,76,0) 0%, rgba(1,1,1,.28) 65%, rgba(1,1,1,.48) 100%);
+    }
+    /* мобильные и слабые устройства — статичный фон без параллакса */
+    @media (max-width: 768px), (pointer: coarse) {
+      .layer { transform: none !important; will-change: auto; }
+      .l-net, .l-mid { opacity: .25; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .layer { transform: none !important; will-change: auto; }
+    }
+
     body {
       background: var(--bg);
       color: var(--text);
@@ -384,6 +419,7 @@
       z-index: 0;
       background: var(--bg);
     }
+    [data-theme="dark"] .hero-bg { background: transparent; }
     /* animated gradient orbs */
     .hero-orb {
       position: absolute;
@@ -651,6 +687,8 @@
       z-index: 2;
     }
     @media (max-width: 768px) { .section { padding: 80px 0; } }
+    .surface-section { background: var(--bg-surface); }
+    [data-theme="dark"] .surface-section { background: rgba(12,12,12,.28); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
     .marquee-wrap, .ai-block, .contacts-section, .cta-section, .footer, .gold-divider {
       position: relative;
       z-index: 2;
@@ -1401,6 +1439,7 @@
       padding: 100px 0;
       background: var(--bg);
     }
+    [data-theme="dark"] .contacts-section { background: transparent; }
     .contacts-inner {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -1655,6 +1694,7 @@
       padding: 48px 0;
       background: var(--bg-surface);
     }
+    [data-theme="dark"] .footer { background: rgba(12,12,12,.32); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
     .footer-inner {
       display: flex;
       align-items: center;
@@ -1886,9 +1926,46 @@
       .pricing-card { padding: 40px 28px; }
       .contacts-form-wrap { padding: 28px 24px; }
     }
+
+    /* ═══════════════════════════════════════════════════════════
+       DARK THEME: карточки полупрозрачные, чтобы космос из .scene
+       просвечивал сквозь них (иначе var(--bg)/var(--bg-card) сплошные
+       чёрные и полностью перекрывают фон в местах плотного контента)
+    ═══════════════════════════════════════════════════════════ */
+    [data-theme="dark"] .service-card,
+    [data-theme="dark"] .pricing-card,
+    [data-theme="dark"] .case-col:first-child,
+    [data-theme="dark"] .case-footer,
+    [data-theme="dark"] .ai-chat-card,
+    [data-theme="dark"] .contact-channel-btn,
+    [data-theme="dark"] .contacts-email-row,
+    [data-theme="dark"] .contacts-form-wrap {
+      backdrop-filter: blur(16px) saturate(170%) brightness(1.35);
+      -webkit-backdrop-filter: blur(16px) saturate(170%) brightness(1.35);
+    }
+    [data-theme="dark"] .service-card { background: rgba(1,1,1,.3); }
+    [data-theme="dark"] .service-card:hover { background: rgba(18,18,18,.42); }
+    [data-theme="dark"] .pricing-card { background: rgba(1,1,1,.3); }
+    [data-theme="dark"] .pricing-card.hit { background: rgba(18,18,18,.38); }
+    [data-theme="dark"] .case-col:first-child,
+    [data-theme="dark"] .case-footer { background: rgba(18,18,18,.28); }
+    [data-theme="dark"] .ai-chat-card,
+    [data-theme="dark"] .contact-channel-btn,
+    [data-theme="dark"] .contacts-email-row,
+    [data-theme="dark"] .contacts-form-wrap { background: rgba(17,17,17,.32); }
   </style>
 </head>
 <body>
+
+<!-- Космическая сцена: 5 фиксированных слоёв параллакса на всю страницу (только тёмная тема) -->
+<div class="scene" id="scene" aria-hidden="true">
+  <div class="layer l-base" data-d=".12"></div>
+  <div class="layer l-far"  data-d=".3"></div>
+  <div class="layer l-net"  data-d=".5"></div>
+  <div class="layer l-mid"  data-d=".8"></div>
+  <div class="layer l-near" data-d="1.25"></div>
+  <div class="veil"></div>
+</div>
 
 <!-- Gold glow blobs (fixed, behind everything) -->
 <div class="gold-blobs" aria-hidden="true">
@@ -2191,7 +2268,7 @@
 <!-- ══════════════════════════════════════════════════════════
      CASES
 ══════════════════════════════════════════════════════════ -->
-<section class="section" id="cases" style="background: var(--bg-surface); padding-top: 120px; padding-bottom: 120px;">
+<section class="section surface-section" id="cases" style="padding-top: 120px; padding-bottom: 120px;">
   <div class="container">
     <span class="section-kicker reveal">Кейсы</span>
     <h2 class="section-title reveal">Было → <em>Стало</em></h2>
@@ -2323,7 +2400,7 @@
 <!-- ══════════════════════════════════════════════════════════
      PRICING
 ══════════════════════════════════════════════════════════ -->
-<section class="section" id="pricing" style="background: var(--bg-surface);">
+<section class="section surface-section" id="pricing">
   <div class="container">
     <span class="section-kicker reveal">Тарифы</span>
     <h2 class="section-title reveal">Прозрачная<br><em>стоимость</em></h2>
@@ -2891,6 +2968,43 @@ lenis.on('scroll', ({ scroll }) => {
       btn.style.transition = 'transform 0.15s ease';
     });
   });
+})();
+
+/* ── КОСМИЧЕСКАЯ СЦЕНА: параллакс от скролла и курсора ───
+   Только десктоп + fine pointer + без prefers-reduced-motion.
+   На мобильных/грубом указателе/reduced-motion фон остаётся статичным. */
+(function() {
+  const scene = document.getElementById('scene');
+  if (!scene) return;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = window.matchMedia('(pointer: fine)').matches;
+  const wide = window.matchMedia('(min-width: 769px)').matches;
+  if (reduce || !fine || !wide) return;
+
+  const layers = Array.from(scene.querySelectorAll('.layer')).map(el => ({ el, d: +el.dataset.d }));
+  let mx = 0, my = 0, tx = 0, ty = 0;
+
+  window.addEventListener('pointermove', (e) => {
+    tx = (e.clientX / window.innerWidth - .5) * 2;
+    ty = (e.clientY / window.innerHeight - .5) * 2;
+  }, { passive: true });
+
+  const maxScroll = () => Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+  let lastP = -1, lastMx = 9, lastMy = 9;
+
+  function tick() {
+    mx += (tx - mx) * .06; my += (ty - my) * .06;
+    const p = (window.scrollY || 0) / maxScroll();
+    if (Math.abs(p - lastP) > 1e-4 || Math.abs(mx - lastMx) > .002 || Math.abs(my - lastMy) > .002) {
+      lastP = p; lastMx = mx; lastMy = my;
+      for (const { el, d } of layers) {
+        const x = mx * d * 34, y = -p * d * 260 + my * d * 22;
+        el.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`;
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
 })();
 </script>
 
