@@ -56,15 +56,13 @@
   }
   </script>
 
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <!-- Fonts (local, no external CDN) -->
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
 
-  <!-- GSAP + ScrollTrigger + Lenis -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+  <!-- GSAP + ScrollTrigger + Lenis (local, no external CDN) -->
+  <script src="assets/vendor/gsap.min.js"></script>
+  <script src="assets/vendor/ScrollTrigger.min.js"></script>
+  <script src="assets/vendor/lenis.min.js"></script>
 
   <style>
     /* ═══════════════════════════════════════════════════════════
@@ -1335,6 +1333,51 @@
     .check-yes { color: var(--gold); font-size: 16px; }
     .check-no { color: var(--text-muted); opacity: 0.4; font-size: 16px; }
 
+    /* Compare: mobile card view (replaces table below 640px so nothing is clipped) */
+    .compare-cards { display: none; }
+    @media (max-width: 640px) {
+      .compare-wrap { overflow: visible; border: none; }
+      .compare-wrap table { display: none; }
+      .compare-cards { display: block; }
+      .compare-card {
+        border: 1px solid var(--border);
+        padding: 24px 20px;
+        margin-bottom: 16px;
+      }
+      .compare-card:last-child { margin-bottom: 0; }
+      .compare-card.vseti { border-color: var(--gold); background: var(--gold-alpha); }
+      .compare-card-title {
+        font-family: var(--serif);
+        font-size: 18px;
+        font-weight: 400;
+        margin-bottom: 16px;
+      }
+      .compare-card.vseti .compare-card-title { color: var(--gold); }
+      .compare-row {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 4px 16px;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--border-card);
+      }
+      .compare-card:last-child .compare-row:last-child,
+      .compare-card .compare-row:last-child { border-bottom: none; }
+      .compare-row-label {
+        flex: 1 1 100%;
+        font-family: var(--sans);
+        font-size: 11px;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+      }
+      .compare-row-value {
+        flex: 1 1 100%;
+        font-size: 13px;
+        color: var(--text);
+      }
+    }
+
     /* ═══════════════════════════════════════════════════════════
        PRICING
     ═══════════════════════════════════════════════════════════ */
@@ -2393,6 +2436,31 @@
           </tr>
         </tbody>
       </table>
+
+      <div class="compare-cards">
+        <div class="compare-card">
+          <div class="compare-card-title">Обычный сайт</div>
+          <div class="compare-row"><span class="compare-row-label">Находят в Яндексе / Google</span><span class="compare-row-value"><span class="check-no">✕</span> Редко, низкие позиции</span></div>
+          <div class="compare-row"><span class="compare-row-label">Рекомендуют нейросети<br><span style="font-size:11px;color:var(--text-muted)">ChatGPT, Алиса, Perplexity</span></span><span class="compare-row-value"><span class="check-no">✕</span> Нет — сайт невидим для ИИ</span></div>
+          <div class="compare-row"><span class="compare-row-label">Мобильная версия</span><span class="compare-row-value"><span class="check-no">✕</span> Часто съезжает на телефоне</span></div>
+          <div class="compare-row"><span class="compare-row-label">Скорость загрузки</span><span class="compare-row-value"><span class="check-no">✕</span> Медленно — клиенты уходят</span></div>
+          <div class="compare-row"><span class="compare-row-label">Онлайн-запись / автоматизация</span><span class="compare-row-value"><span class="check-no">✕</span> Только телефон или e-mail</span></div>
+          <div class="compare-row"><span class="compare-row-label">Боты (Telegram / MAX)</span><span class="compare-row-value"><span class="check-no">✕</span> Нет — нужен отдельный подрядчик</span></div>
+          <div class="compare-row"><span class="compare-row-label">Тёмная / светлая тема</span><span class="compare-row-value"><span class="check-no">✕</span> Нет</span></div>
+          <div class="compare-row"><span class="compare-row-label">Актуальность / ведение</span><span class="compare-row-value"><span class="check-no">✕</span> Сделали — забыли</span></div>
+        </div>
+        <div class="compare-card vseti">
+          <div class="compare-card-title">Сайт от ВСЕТИ ✦</div>
+          <div class="compare-row"><span class="compare-row-label">Находят в Яндексе / Google</span><span class="compare-row-value"><span class="check-yes">✔</span> SEO настроен, позиции растут</span></div>
+          <div class="compare-row"><span class="compare-row-label">Рекомендуют нейросети<br><span style="font-size:11px;color:var(--text-muted)">ChatGPT, Алиса, Perplexity</span></span><span class="compare-row-value"><span class="check-yes">✔</span> Да — AI/GEO настроен под нейросети</span></div>
+          <div class="compare-row"><span class="compare-row-label">Мобильная версия</span><span class="compare-row-value"><span class="check-yes">✔</span> Идеально на любом экране</span></div>
+          <div class="compare-row"><span class="compare-row-label">Скорость загрузки</span><span class="compare-row-value"><span class="check-yes">✔</span> Быстро — Google в зелёной зоне</span></div>
+          <div class="compare-row"><span class="compare-row-label">Онлайн-запись / автоматизация</span><span class="compare-row-value"><span class="check-yes">✔</span> Запись, формы, уведомления в Telegram</span></div>
+          <div class="compare-row"><span class="compare-row-label">Боты (Telegram / MAX)</span><span class="compare-row-value"><span class="check-yes">✔</span> Включено — бот отвечает 24/7</span></div>
+          <div class="compare-row"><span class="compare-row-label">Тёмная / светлая тема</span><span class="compare-row-value"><span class="check-yes">✔</span> Переключается одной кнопкой</span></div>
+          <div class="compare-row"><span class="compare-row-label">Актуальность / ведение</span><span class="compare-row-value"><span class="check-yes">✔</span> Регулярно обновляем и ведём</span></div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
